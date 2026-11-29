@@ -146,7 +146,7 @@ export function PartidaView({
       <div
         className={
           temTimes
-            ? "grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8"
+            ? "grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8"
             : "flex flex-col gap-6"
         }
       >
@@ -506,13 +506,14 @@ function Recolhidos({ naoVao, semResposta }: { naoVao: string[]; semResposta: st
         </ul>
       </section>
     );
+  // No card: a line of grey text under the list, so it doesn't read as one more row of it.
   return (
-    <details className="group rounded-2xl border border-divider bg-content1">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-default-600 [&::-webkit-details-marker]:hidden">
+    <details className="group -mt-2">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-sm py-2 text-sm font-medium text-default-600 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
         {resumo}
         <ChevronRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-90" />
       </summary>
-      <div className="flex flex-col gap-4 border-t border-divider px-4 py-3">
+      <div className="flex flex-col gap-4 pt-2">
         {grupo("Não vão", naoVao)}
         {grupo("Sem resposta", semResposta)}
       </div>

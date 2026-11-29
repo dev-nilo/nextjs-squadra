@@ -48,7 +48,9 @@ export function SorteioDaPartida({
   const publicado = !!sorteio?.publicado_em;
   const emDia = sorteio ? sorteioEstaEmDia(sorteio.times, confirmados) : true;
   const times = sorteio ? timesDoSorteio(sorteio.times) : [];
-  const editavel = podeGerir && aberta && !!sorteio && !publicado;
+  /** The organiser can still draw, adjust and publish. */
+  const preparando = podeGerir && aberta && !publicado;
+  const editavel = preparando && !!sorteio;
 
   const executar = (acao: () => Promise<{ ok: true } | { ok: false; message: string }>, aviso?: string) =>
     startTransition(async () => {
@@ -81,56 +83,44 @@ export function SorteioDaPartida({
         )}
       </div>
 
-      {podeGerir && aberta && !publicado && (
-        <div className="flex flex-wrap items-end gap-2">
-          {/* Under the "Times" heading, the select's own "2 times" says it: no second label on screen. */}
-          <Select
-            aria-label="Quantos times"
-            size="sm"
-            value={numTimes}
-            onChange={(e) => setNumTimes(e.target.value)}
-            className="w-36"
-          >
-            {OPCOES_DE_TIMES.map((n) => (
-              <option key={n} value={n} disabled={!cabeNoSorteio(confirmados.length, n)}>
-                {n} times
-              </option>
-            ))}
-          </Select>
-          <Button
-            color="secondary"
-            size="sm"
-            startContent={<Shuffle size={16} />}
-            isLoading={pendente}
-            isDisabled={!cabeNoSorteio(confirmados.length, Number(numTimes))}
-            onClick={() => {
-              foco.soltar();
-              executar(() => sortearDaPartida(slug, partidaId, Number(numTimes)), "Times sorteados");
-            }}
-          >
-            {sorteio ? "Sortear de novo" : "Sortear times"}
-          </Button>
-          {sorteio && (
+      {preparando && (
+        // The organiser's tools, in a tinted panel of their own: they read as controls, not as one more Time.
+        <div className="flex flex-col gap-2 rounded-2xl bg-default-100 p-3">
+          {/* On the narrowest phones Sortear drops under the select, full width. */}
+          <div className="flex flex-wrap gap-2">
+            {/* Under the "Times" heading, the select's own "2 times" says it: no second label on screen. */}
+            <Select
+              aria-label="Quantos times"
+              value={numTimes}
+              onChange={(e) => setNumTimes(e.target.value)}
+              className="w-32 shrink-0"
+            >
+              {OPCOES_DE_TIMES.map((n) => (
+                <option key={n} value={n} disabled={!cabeNoSorteio(confirmados.length, n)}>
+                  {n} times
+                </option>
+              ))}
+            </Select>
             <Button
-              color="primary"
-              size="sm"
-              isDisabled={pendente || !emDia}
+              color="secondary"
+              startContent={<Shuffle size={16} />}
+              isLoading={pendente}
+              isDisabled={!cabeNoSorteio(confirmados.length, Number(numTimes))}
+              className="grow"
               onClick={() => {
-                if (!window.confirm("Publicar os times? Depois disso todo mundo vê e não dá mais pra mudar.")) return;
                 foco.soltar();
-                executar(() => publicarSorteio(slug, partidaId), "Times publicados");
+                executar(() => sortearDaPartida(slug, partidaId, Number(numTimes)), "Times sorteados");
               }}
             >
-              Publicar times
+              {sorteio ? "Sortear de novo" : "Sortear times"}
             </Button>
+          </div>
+          {!sorteio && !cabeNoSorteio(confirmados.length, MIN_TIMES) && (
+            <p className="text-sm text-default-600">
+              O sorteio precisa de pelo menos {minimoDeConfirmados(MIN_TIMES)} confirmados.
+            </p>
           )}
         </div>
-      )}
-
-      {podeGerir && !sorteio && !cabeNoSorteio(confirmados.length, MIN_TIMES) && (
-        <p className="text-sm text-default-500">
-          O sorteio precisa de pelo menos {minimoDeConfirmados(MIN_TIMES)} confirmados.
-        </p>
       )}
 
       {sorteio && !emDia && !publicado && (
@@ -176,6 +166,25 @@ export function SorteioDaPartida({
               </li>
             ))}
           </ol>
+        </div>
+      )}
+
+      {preparando && sorteio && (
+        // Last, after the Times it publishes: check them, adjust, then publish.
+        <div className="flex flex-col gap-2 pt-1">
+          <Button
+            color="primary"
+            size="lg"
+            isDisabled={pendente || !emDia}
+            onClick={() => {
+              if (!window.confirm("Publicar os times? Depois disso todo mundo vê e não dá mais pra mudar.")) return;
+              foco.soltar();
+              executar(() => publicarSorteio(slug, partidaId), "Times publicados");
+            }}
+          >
+            Publicar times
+          </Button>
+          <p className="text-center text-sm text-balance text-default-500">Todo mundo vê, e não dá mais pra mudar.</p>
         </div>
       )}
     </section>
