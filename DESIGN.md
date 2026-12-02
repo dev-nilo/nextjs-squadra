@@ -54,10 +54,10 @@ The mark is **Meio-campo**: the pitch's center circle seen from above, split by 
 | `divider` | Hairlines and borders between regions |
 | `primary` (+ `50…900`) | Navy `#14213D` in light; in dark the logo's cream `#F4EDE0` with navy text (13.7:1), so the night app is navy and cream like the carta, and no outside blue comes in (a periwinkle until Dec 2026). Main action, selection, focus. `primary-600` is the solid hover. |
 | `accent` / `accent-foreground` | Colete `#FF5B14` (`#FF7A40` in dark), the fluorescent bib that splits teams in a pelada. **"You / live / active" only**: the active tab's underline, the "Você" badge, the "Ao vivo" dot, the "Qual desses é você?" banner (`bg-accent/10`) and the logo's center spot. A fill under navy text (`accent-foreground`, 5.1:1) or a non-text mark. **Never as text on Giz** (2.8:1); Colete text only on navy. Never for actions (`primary`) or errors (`danger`). |
-| `secondary` | Gramado `#43AA54` (artificial turf; `#5FC46E` in dark) with navy text (5.4:1). **Reserved for Sorteio actions** ("Sortear times", "Sortear", "Sortear de novo"). |
+| `secondary` | Gramado: a real pitch `#267038` with Giz text by day (5.5:1, also as text on Giz); the bright turf under floodlights `#5FC46E` with navy text in dark. **Reserved for Sorteio actions** ("Sortear times", "Sortear", "Sortear de novo"). |
 | `danger` | Brick red. Destructive actions and errors |
 | `warning` / `warning-600` | Ochre. Warnings (`warning-600` for text on `warning/10`) |
-| `success` | Deep teal-green, kept distinct from the bright Gramado. Positive confirmation |
+| `success` | Deep teal-green, kept distinct from Gramado by its blue. Positive confirmation |
 | `overlay` | Modal backdrop scrim (near-black navy in both themes), used as `backdrop:bg-overlay/50` |
 | `team-1…6` | Vintage kit colors for Times, by index: navy, brick, pitch green, ochre, petrol, wine. Lighter in dark. **Only** for team identity (the crest), never semantic. |
 

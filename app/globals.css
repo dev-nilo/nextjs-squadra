@@ -172,8 +172,9 @@
   --accent-foreground: 20 33 61;
 
   /* Gramado: artificial-turf green, only for Sorteio actions. Navy text on it (5.4:1). */
-  --secondary: 67 170 84;
-  --secondary-foreground: 20 33 61;
+  /* A real pitch by day, deep enough for Giz text (5.5:1) and as text on Giz. */
+  --secondary: 38 112 56;
+  --secondary-foreground: 242 244 247;
   --success: 31 122 92;
   --success-foreground: 255 255 255;
   --warning: 214 148 40;
