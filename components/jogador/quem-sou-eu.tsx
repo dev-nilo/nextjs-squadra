@@ -6,7 +6,7 @@ import { criarMeuJogador, vincularJogador } from "@/app/actions/vinculo";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
-import { Modal, ModalBody, ModalHeader } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import { Select } from "@/components/ui/select";
 import { POSITIONS } from "@/lib/constants";
 import { semConta } from "@/lib/vinculo";
@@ -53,8 +53,8 @@ export function EscolherJogador({
   return (
     <Modal isOpen onClose={onClose} className="max-w-lg">
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">Qual desses é você?</h2>
-        <p className="text-muted">Só aparecem os jogadores que ninguém escolheu ainda.</p>
+        <ModalTitle>Qual desses é você?</ModalTitle>
+        <ModalDescription>Só aparecem os jogadores que ninguém escolheu ainda.</ModalDescription>
       </ModalHeader>
 
       <ModalBody className="flex flex-col gap-4">

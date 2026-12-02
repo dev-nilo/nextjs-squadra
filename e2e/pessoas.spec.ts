@@ -57,12 +57,18 @@ test("the dono makes someone admin and removes them, from Pessoas", { tag: "@mob
       .click();
     const folha = page.getByRole("dialog");
     await folha.getByRole("radio", { name: /^Admin/ }).click();
-    await expect(page.getByRole("region", { name: "Quem organiza" }).getByText(amigo.email)).toBeVisible();
     await expect(folha.getByRole("radio", { name: /^Admin/ })).toHaveAttribute("aria-checked", "true");
+    // While the sheet is open the page behind is hidden from assistive tech: close it to look.
+    await page.keyboard.press("Escape");
+    const quemOrganiza = page.getByRole("region", { name: "Quem organiza" });
+    await expect(quemOrganiza.getByText(amigo.email)).toBeVisible();
 
+    await quemOrganiza.getByRole("button", { name: `${amigo.email}, admin` }).click();
     page.once("dialog", (d) => d.accept());
     await folha.getByRole("button", { name: "Remover do fut" }).click();
-    await expect(page.getByRole("region", { name: "Quem organiza" }).getByText(amigo.email)).toHaveCount(0);
+    // The sheet closes once it's done; until then it hides the page behind.
+    await expect(folha).toHaveCount(0);
+    await expect(quemOrganiza.getByText(amigo.email)).toHaveCount(0);
     const { data } = await admin()
       .from("grupo_membros")
       .select("user_id")
@@ -135,6 +141,8 @@ test("the dono hands the fut to an admin and becomes an admin", async ({ page })
     await expect(passar).toBeDisabled();
     await confirmar.getByLabel(`Digite "${fut.nome}" pra confirmar`).fill(fut.nome.toUpperCase());
     await passar.click();
+    // Both close once it's done; until then they hide the page behind.
+    await expect(page.getByRole("dialog")).toHaveCount(0);
 
     // Now an admin: no more power over people or the fut.
     await expect(page.getByRole("region", { name: "O fut" })).toHaveCount(0);

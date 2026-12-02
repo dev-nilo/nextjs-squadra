@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
-import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { doCampoDeData, paraCampoDeData } from "@/lib/partida";
 
 export type DadosDoFormulario = { inicio: string; local: string; vagas: number };
@@ -48,8 +48,8 @@ export function PartidaForm({
   return (
     <Modal isOpen onClose={onClose} className="max-w-md" onSubmit={enviar} noValidate>
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">{titulo}</h2>
-        <p className="text-muted">Horário de Brasília.</p>
+        <ModalTitle>{titulo}</ModalTitle>
+        <ModalDescription>Horário de Brasília.</ModalDescription>
       </ModalHeader>
       <ModalBody className="flex flex-col gap-4">
         {erro && <Alert tone="danger">{erro}</Alert>}

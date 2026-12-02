@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { applySessaoToast, changePassword, toSessaoAuth } from "@/lib/sessao";
-import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 
@@ -54,8 +54,8 @@ export function ChangePasswordModal({ open, email, onOpenChange }: ChangePasswor
   return (
     <Modal isOpen={open} onClose={handleClose} className="max-w-md" onSubmit={handleSubmit}>
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">Alterar senha</h2>
-        <p className="text-muted">Use pelo menos 6 caracteres.</p>
+        <ModalTitle>Alterar senha</ModalTitle>
+        <ModalDescription>Use pelo menos 6 caracteres.</ModalDescription>
       </ModalHeader>
 
       <ModalBody className="flex flex-col gap-4">

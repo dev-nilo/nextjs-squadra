@@ -99,7 +99,7 @@ test("on a phone a modal is a sheet at the bottom, from edge to edge", { tag: "@
   await signIn(page, DEV_USER);
   await page.goto("/g/fut-do-dev/partidas");
   await page.getByRole("button", { name: "Nova partida" }).click();
-  const caixa = page.locator("dialog[open] > form");
+  const caixa = page.getByRole("dialog", { name: "Nova partida" });
   await expect(caixa).toBeVisible();
   // Once it has slid up.
   await expect

@@ -22,7 +22,7 @@ import { SorteioDaPartida } from "@/components/partida/sorteio-da-partida";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
 import { MenuDeAcoes } from "@/compartilhado/ui/menu";
-import { Modal, ModalBody, ModalHeader } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import type { Participacao } from "@/lib/grupo";
 import { usePartidaAoVivo } from "@/hooks/use-partida-ao-vivo";
 import { capacidades, SO_LEITURA } from "@/lib/capacidades";
@@ -554,8 +554,8 @@ function ResponderPorAlguem({
   return (
     <Modal isOpen onClose={onClose} className="max-w-lg">
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">Responder por alguém</h2>
-        <p className="text-muted">Para quem não tem conta ou avisou no grupo.</p>
+        <ModalTitle>Responder por alguém</ModalTitle>
+        <ModalDescription>Para quem não tem conta ou avisou no grupo.</ModalDescription>
       </ModalHeader>
       <ModalBody className="flex flex-col gap-3 pb-6">
         {/* One scroller, the modal's: the search stays on top as the list goes by. */}
