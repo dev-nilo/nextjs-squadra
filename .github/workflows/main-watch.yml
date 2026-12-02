@@ -1,0 +1,72 @@
+name: Main watch
+
+# A push to main that never becomes a CI run leaves production behind main,
+# with nothing to say so. GitHub Actions incidents lost the pushes of #118 and
+# #160. Every hour this checks main's HEAD; if it has no CI run at all, it
+# starts one with workflow_dispatch and fails, so GitHub emails the owner.
+# Production still waits for the supabase-production approval.
+#
+# It runs on the same Actions that lose pushes, so it can't fire during an
+# outage: it catches the gap once Actions is back. While a SHA still has no
+# run it dispatches again every hour, since a dispatch lost in the same outage
+# leaves no trace. Two runs for one SHA cost one more approval: the second has
+# no migration to push and redeploys the same commit.
+
+on:
+  schedule:
+    # Hourly, off the hour: runs at the top of the hour are the most delayed.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: main-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Check main's HEAD has a CI run
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # A push's run can take a few minutes to show up; younger heads wait for
+      # the next hour.
+      GRACE_SECONDS: "1200"
+    steps:
+      - name: Look for a CI run on main's HEAD, start one if there is none
+        run: |
+          set -euo pipefail
+
+          sha=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          committed=$(gh api "repos/$GH_REPO/commits/$sha" --jq .commit.committer.date)
+          message=$(gh api "repos/$GH_REPO/commits/$sha" --jq .commit.message)
+          age=$(( $(date +%s) - $(date -d "$committed" +%s) ))
+          echo "main is at $sha, committed $committed (${age}s ago)"
+
+          if [ "$age" -lt "$GRACE_SECONDS" ]; then
+            echo "Too recent to judge; the next hour will look again."
+            exit 0
+          fi
+
+          # A commit that asked GitHub to skip CI has no run on purpose.
+          if grep -qiE '\[(skip ci|ci skip|no ci|skip actions|actions skip)\]' <<<"$message"; then
+            echo "The commit message skips CI; nothing to do."
+            exit 0
+          fi
+
+          # Any CI run on this SHA counts, from a push or a dispatch, whatever
+          # its state: queued, waiting for approval, running, failed or
+          # cancelled are all visible already.
+          runs=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?head_sha=$sha&branch=main&per_page=1" --jq .total_count)
+          if [ "$runs" -gt 0 ]; then
+            echo "CI has $runs run(s) for $sha."
+            exit 0
+          fi
+
+          gh workflow run ci.yml --ref main
+          echo "::error::main's HEAD $sha has no CI run, so production may be behind main. Started CI on main; approve Migrate production when it asks. See docs/staging.md."
+          exit 1
