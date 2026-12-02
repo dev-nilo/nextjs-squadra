@@ -26,9 +26,12 @@ test("a card's ⋯ menu opens whole on the screen, next to its card", { tag: "@t
 
   // The first card is in the album's left column, where the menu used to open past the edge.
   const botao = page.getByRole("button", { name: /^Ações da carta de / }).first();
+  // Measured before opening: an open menu hides the rest of the page from the
+  // accessibility tree (aria-hidden), so the button can't be found by role after.
+  const b = (await botao.boundingBox())!;
   await botao.click();
-  const menu = page.locator("[popover]:popover-open");
-  await expect(menu.getByRole("button", { name: "Editar" })).toBeVisible();
+  const menu = page.getByRole("menu", { name: /^Ações da carta de / });
+  await expect(menu.getByRole("menuitem", { name: "Editar" })).toBeVisible();
 
   const { x, y, width, height, tela } = await caixa(page, menu);
   expect(x).toBeGreaterThanOrEqual(0);
@@ -36,7 +39,6 @@ test("a card's ⋯ menu opens whole on the screen, next to its card", { tag: "@t
   expect(x + width).toBeLessThanOrEqual(tela.width);
   expect(y + height).toBeLessThanOrEqual(tela.height);
 
-  const b = (await botao.boundingBox())!;
   expect(Math.abs(x + width - (b.x + b.width))).toBeLessThan(Math.max(width, 24));
 });
 

@@ -6,7 +6,7 @@ import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { excluirFut, renomearFut } from "@/app/actions/pessoas";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Participacao } from "@/lib/grupo";
 import { esquecerFut } from "@/lib/pwa/paginas";

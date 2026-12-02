@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { toast } from "sonner";
 import { LoadingState } from "@/components/ui/full-screen-loader";
 import { Alert } from "@/components/ui/alert";

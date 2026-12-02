@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { Player } from "@/types";
 import { importPlayersFromCsv } from "@/lib/csv-import";
 import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { Alert } from "@/components/ui/alert";
 
 interface ImportCsvModalProps {

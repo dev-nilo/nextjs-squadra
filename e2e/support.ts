@@ -36,7 +36,7 @@ export function card(page: Page, name: string) {
 /** Runs one of a card's actions from its ⋯ ("Editar", "Excluir", "Desvincular conta", "Sou eu"). */
 export async function acaoDaCarta(page: Page, name: string, acao: string) {
   await page.getByRole("button", { name: `Ações da carta de ${name}` }).click();
-  await page.getByRole("button", { name: acao, exact: true }).click();
+  await page.getByRole("menuitem", { name: acao, exact: true }).click();
 }
 
 /** Whether the service worker has saved `pathname` for use with no signal. */
