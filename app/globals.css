@@ -267,8 +267,8 @@
   --team-6: 214 128 160;
 }
 
-/* Sonner toasts on the design tokens (beats sonner's own [data-theme] palette by specificity). */
-html [data-sonner-toaster][data-theme] {
+/* Sonner toasts on the design tokens (beats sonner's own [data-sonner-theme] palette by specificity; sonner 2 renamed it from [data-theme]). */
+html [data-sonner-toaster][data-sonner-theme] {
   --normal-bg: rgb(var(--content1));
   --normal-bg-hover: rgb(var(--content2));
   --normal-border: rgb(var(--divider));
