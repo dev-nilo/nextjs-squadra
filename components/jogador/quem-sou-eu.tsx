@@ -4,7 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { criarMeuJogador, vincularJogador } from "@/app/actions/vinculo";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/modal";
 import { Select } from "@/components/ui/select";

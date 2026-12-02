@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { applySessaoToast, changePassword, toSessaoAuth } from "@/lib/sessao";
 import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 
 interface ChangePasswordModalProps {

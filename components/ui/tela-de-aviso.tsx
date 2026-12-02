@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { Logo } from "@/components/ui/logo";
 
 /**

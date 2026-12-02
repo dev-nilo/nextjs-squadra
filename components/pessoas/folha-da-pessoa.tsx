@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { mudarPapel, passarPosse, removerDoFut } from "@/app/actions/pessoas";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { Modal, ModalBody, ModalHeader } from "@/components/ui/modal";
 import type { Participacao } from "@/lib/grupo";
 import { nomeDaPessoa, O_QUE_O_PAPEL_FAZ, type Pessoa } from "@/lib/pessoas";

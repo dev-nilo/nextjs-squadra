@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { Shuffle } from "lucide-react";
 import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { MAX_TIMES, MIN_TIMES } from "@/lib/sorteio-partida";
 
 interface RangeSliderProps {

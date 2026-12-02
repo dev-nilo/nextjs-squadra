@@ -9,7 +9,7 @@ import { getTeamPresentation } from "@/lib/constants";
 import { ArrowLeftRight, Shuffle } from "lucide-react";
 import { toast } from "sonner";
 import { Modal, ModalHeader, ModalBody } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { PlayerAvatar } from "@/components/ui/player-avatar";
 import { useFocoAoMover } from "@/hooks/use-foco-ao-mover";
 import { MoverJogador } from "@/components/team/mover-jogador";

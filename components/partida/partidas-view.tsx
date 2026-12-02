@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CalendarPlus, ChevronRight, MapPin } from "lucide-react";
 import { criarPartida } from "@/app/actions/partida";
 import { PartidaForm } from "@/components/partida/partida-form";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import type { Participacao } from "@/lib/grupo";
 import type { FrequenciaDoJogador, ResumoDaPartida } from "@/lib/leitura-da-partida";
 import { capacidades } from "@/lib/capacidades";

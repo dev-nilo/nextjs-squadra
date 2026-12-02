@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { WifiOff } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { useSemConexao } from "@/lib/pwa/conexao";
 import { quandoFoiSalvo, salvoEm } from "@/lib/pwa/paginas";
 

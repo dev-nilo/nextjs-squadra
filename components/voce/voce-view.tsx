@@ -10,7 +10,7 @@ import { desvincularJogador } from "@/app/actions/vinculo";
 import { ChangePasswordModal } from "@/components/auth/change-password-modal";
 import { EscolherJogador } from "@/components/jogador/quem-sou-eu";
 import { PlayerCard } from "@/components/player/PlayerCard";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { capacidades } from "@/lib/capacidades";
 import { applySessaoToast } from "@/lib/sessao";

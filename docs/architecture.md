@@ -87,7 +87,7 @@ There is no `src/`. The layers exist by convention, not by folder:
 | `lib/leitura-da-partida.ts` | The Partida read model, used by server and browser | Read side |
 | `lib/grupo-server.ts`, `lib/supabase/*`, `lib/player-image.ts`, `lib/sentry-options.ts`, `lib/pwa/*` | Clients, Grupo resolution, Storage, PWA helpers | Infrastructure |
 | `lib/sessao.ts` | Env config, all auth flows, redirect safety, error decoding, toast copy | All four (see debts) |
-| `components/` | UI by feature, plus hand-made primitives in `components/ui/` | UI |
+| `components/` | UI by feature, plus hand-made primitives in `components/ui/` (moving to `src/compartilhado/ui/`, #149) | UI |
 | `hooks/` | `use-auth`, `use-partida-ao-vivo`, `use-sorteio-rapido`, `use-foco-ao-mover` | UI state |
 | `types/index.ts` | `Player`, `Attributes`, `Time`, `PlayerPosition` | Domain types (English names) |
 | `supabase/` | 28 migrations, seed, email templates, config | The database, where most rules live |

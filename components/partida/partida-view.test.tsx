@@ -5,6 +5,7 @@ import type { Participacao } from "@/lib/grupo";
 import type { JogadorDaLista, PartidaAoVivo } from "@/lib/leitura-da-partida";
 import type { Presenca } from "@/lib/partida";
 import { ok, recusa } from "@/tests/componentes/acoes";
+import { escolherNoMenu } from "@/tests/componentes/menu";
 import { servidor } from "@/tests/componentes/partida-ao-vivo";
 import { PartidaView } from "./partida-view";
 
@@ -257,10 +258,7 @@ describe("PartidaView: states", () => {
 
 describe("PartidaView: managing", () => {
   const gerenciar = async (usuario: ReturnType<typeof userEvent.setup>, acao: string) => {
-    await usuario.click(screen.getByRole("button", { name: "Mais ações" }));
-    await usuario.click(
-      within(screen.getByLabelText("Gerenciar partida", { selector: "[popover]" })).getByRole("button", { name: acao }),
-    );
+    await escolherNoMenu(usuario, "Mais ações", "Gerenciar partida", acao);
   };
 
   it("an organizer answers for someone, finding them by name", async () => {
