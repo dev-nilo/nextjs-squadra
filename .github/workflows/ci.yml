@@ -4,9 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Run by hand on main when a push never started a run (a GitHub Actions
-  # outage once lost the push of #118). It goes through the same checks and
-  # the same supabase-production approval as a push.
+  # Run on main when a push never started a run (GitHub Actions incidents lost
+  # the pushes of #118 and #160). main-watch.yml starts it every hour main's
+  # HEAD has no run; it can also be run by hand. It goes through the same
+  # checks and the same supabase-production approval as a push.
   workflow_dispatch:
 
 concurrency:
