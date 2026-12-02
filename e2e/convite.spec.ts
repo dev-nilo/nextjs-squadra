@@ -50,7 +50,7 @@ test("someone new signs up through an invite, confirms the email and joins as me
     // A membro reads the Elenco but doesn't get the editing actions.
     await expect(convidado.getByRole("button", { name: "Nova carta" })).toHaveCount(0);
     await convidado.getByRole("button", { name: "Mais ações" }).click();
-    await expect(convidado.getByRole("button", { name: "Sortear rápido" })).toBeVisible();
+    await expect(convidado.getByRole("menuitem", { name: "Sortear rápido" })).toBeVisible();
     await convidado.keyboard.press("Escape");
 
     // Not in the Elenco yet: in Você they add themselves, already linked to their account.

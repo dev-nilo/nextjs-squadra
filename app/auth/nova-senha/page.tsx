@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/compartilhado/ui/button";
 import { LoadingState } from "@/components/ui/full-screen-loader";
 import { Logo } from "@/components/ui/logo";
 import { PasswordInput } from "@/components/ui/password-input";

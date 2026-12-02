@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check } from "lucide-react";
-import { MenuDeAcoes, type AcaoDoMenu } from "@/components/ui/menu-de-acoes";
+import { MenuDeAcoes, type AcaoDoMenu } from "@/compartilhado/ui/menu";
 import { GK_LABELS, OUTFIELD_LABELS } from "@/lib/constants";
 import { getCountryCode, getCountryName, getFlagUrl } from "@/lib/countries";
 import { OVR_BRILHANTE } from "@/lib/stat-color";

@@ -13,8 +13,8 @@ import { apagarFotoEnviada, isDataUrlImage, uploadPlayerImage } from "@/lib/play
 import { createClient } from "@/lib/supabase/client";
 import { meuJogador } from "@/lib/vinculo";
 import type { Player } from "@/types";
-import { Button } from "@/components/ui/button";
-import { MenuDeAcoes, type AcaoDoMenu } from "@/components/ui/menu-de-acoes";
+import { Button } from "@/compartilhado/ui/button";
+import { MenuDeAcoes, type AcaoDoMenu } from "@/compartilhado/ui/menu";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Logo } from "@/components/ui/logo";

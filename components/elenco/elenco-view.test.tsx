@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Participacao } from "@/lib/grupo";
 import { falha, ok, recusa } from "@/tests/componentes/acoes";
 import { jogador } from "@/tests/componentes/fabrica";
+import { abrirMenu, escolherNoMenu } from "@/tests/componentes/menu";
 import { ElencoView } from "./elenco-view";
 
 const acoes = vi.hoisted(() => ({
@@ -68,12 +69,7 @@ const nomesDasCartas = () =>
   );
 
 async function acaoDaCarta(usuario: ReturnType<typeof userEvent.setup>, nome: string, acao: string) {
-  await usuario.click(screen.getByRole("button", { name: `Ações da carta de ${nome}` }));
-  await usuario.click(
-    within(screen.getByLabelText(`Ações da carta de ${nome}`, { selector: "[popover]" })).getByRole("button", {
-      name: acao,
-    }),
-  );
+  await escolherNoMenu(usuario, `Ações da carta de ${nome}`, `Ações da carta de ${nome}`, acao);
 }
 
 beforeEach(() => {
@@ -214,12 +210,12 @@ describe("ElencoView", () => {
     expect(screen.queryByRole("button", { name: "Ações da carta de Foguete" })).not.toBeInTheDocument();
   });
 
-  it("a membro can't create, edit or import", () => {
-    abrir("membro");
+  it("a membro can't create, edit or import", async () => {
+    const usuario = abrir("membro");
     expect(screen.queryByRole("button", { name: "Nova carta" })).not.toBeInTheDocument();
-    const menu = screen.getByLabelText("Mais ações do elenco", { selector: "[popover]" });
-    expect(within(menu).getByRole("button", { name: "Sortear rápido" })).toBeInTheDocument();
-    expect(within(menu).queryByRole("button", { name: "Importar CSV" })).not.toBeInTheDocument();
+    const menu = await abrirMenu(usuario, "Mais ações", "Mais ações do elenco");
+    expect(menu.getByRole("menuitem", { name: "Sortear rápido" })).toBeInTheDocument();
+    expect(menu.queryByRole("menuitem", { name: "Importar CSV" })).not.toBeInTheDocument();
   });
 
   it("with no signal the album is read-only", () => {
@@ -237,11 +233,7 @@ describe("ElencoView", () => {
 
   it("draws quick Times from the ticked cartas", async () => {
     const usuario = abrir();
-    await usuario.click(
-      within(screen.getByLabelText("Mais ações do elenco", { selector: "[popover]" })).getByRole("button", {
-        name: "Sortear rápido",
-      }),
-    );
+    await escolherNoMenu(usuario, "Mais ações", "Mais ações do elenco", "Sortear rápido");
     expect(screen.getByText("Toque nas cartas de quem vai jogar.")).toBeInTheDocument();
 
     const barra = within(screen.getByRole("region", { name: "Sortear rápido" }));
@@ -265,11 +257,7 @@ describe("ElencoView", () => {
 
   it("leaves the quick draw with Cancelar", async () => {
     const usuario = abrir();
-    await usuario.click(
-      within(screen.getByLabelText("Mais ações do elenco", { selector: "[popover]" })).getByRole("button", {
-        name: "Sortear rápido",
-      }),
-    );
+    await escolherNoMenu(usuario, "Mais ações", "Mais ações do elenco", "Sortear rápido");
     await usuario.click(
       within(screen.getByRole("region", { name: "Sortear rápido" })).getByRole("button", { name: "Cancelar" }),
     );

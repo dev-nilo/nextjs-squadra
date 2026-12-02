@@ -8,7 +8,7 @@ async function sortearRapido(page: Page) {
 
   // "Sortear rápido" turns taps into selection, with a counter bar.
   await page.getByRole("button", { name: "Mais ações" }).click();
-  await page.getByRole("button", { name: "Sortear rápido" }).click();
+  await page.getByRole("menuitem", { name: "Sortear rápido" }).click();
   await page.getByRole("button", { name: "Selecionar todos" }).click();
   const drawButton = page.getByRole("button", { name: /^Sortear times \(\d+\)$/ });
   const selected = Number((await drawButton.textContent())?.match(/\((\d+)\)/)?.[1]);

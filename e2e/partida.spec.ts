@@ -50,7 +50,7 @@ test("the dono creates a Partida, and a second browser sees presence change live
 
   // The dono answers for others from the Partida's ⋯ menu; the other browser sees it, no reload.
   await page.getByRole("button", { name: "Mais ações" }).click();
-  await page.getByRole("button", { name: "Responder por alguém" }).click();
+  await page.getByRole("menuitem", { name: "Responder por alguém" }).click();
   const porAlguem = page.getByRole("dialog");
   await porAlguem.getByRole("button", { name: "Marcar Paredão: vou" }).click();
   await expect(secao(outro, "Quem vai").getByText("Paredão")).toBeVisible();
