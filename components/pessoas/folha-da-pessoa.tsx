@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { mudarPapel, passarPosse, removerDoFut } from "@/app/actions/pessoas";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
-import { Modal, ModalBody, ModalHeader } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import type { Participacao } from "@/lib/grupo";
 import { nomeDaPessoa, O_QUE_O_PAPEL_FAZ, type Pessoa } from "@/lib/pessoas";
 import { ConfirmarComNome } from "./confirmar-com-nome";
@@ -74,15 +74,15 @@ export function FolhaDaPessoa({
       <Modal isOpen onClose={onClose} className="max-w-md">
         <ModalHeader className="flex flex-col gap-1">
           {/* An email as the name (no Jogador yet) has no spaces to break at. */}
-          <h2 className="text-title [overflow-wrap:anywhere]">{nome}</h2>
-          <p className="text-muted [overflow-wrap:anywhere]">
+          <ModalTitle className="[overflow-wrap:anywhere]">{nome}</ModalTitle>
+          <ModalDescription className="text-muted [overflow-wrap:anywhere]">
             {pessoa.jogador_nome && pessoa.email
               ? `${pessoa.email}, `
               : !pessoa.jogador_nome
                 ? "Sem jogador no elenco, "
                 : ""}
             no fut desde {desde.format(new Date(pessoa.desde))}
-          </p>
+          </ModalDescription>
         </ModalHeader>
         <ModalBody className="flex flex-col gap-5 pb-6">
           {erro && <Alert tone="danger">{erro}</Alert>}

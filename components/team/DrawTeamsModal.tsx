@@ -8,7 +8,7 @@ import { membrosPorNome } from "@/lib/sorteio";
 import { getTeamPresentation } from "@/lib/constants";
 import { ArrowLeftRight, Shuffle } from "lucide-react";
 import { toast } from "sonner";
-import { Modal, ModalHeader, ModalBody } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
 import { PlayerAvatar } from "@/components/ui/player-avatar";
 import { useFocoAoMover } from "@/hooks/use-foco-ao-mover";
@@ -107,14 +107,14 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
       <ModalHeader className="flex flex-col gap-3 bg-content1">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 w-full">
           <div className="min-w-0">
-            <h2 className="text-title">Times sorteados</h2>
-            <p className="text-muted mt-1">
+            <ModalTitle>Times sorteados</ModalTitle>
+            <ModalDescription className="text-muted mt-1">
               Pra trocar alguém de time, use{" "}
               <ArrowLeftRight size={14} role="img" aria-label="o botão de trocar" className="inline align-[-2px]" /> ao
               lado do nome
               {/* Dragging needs a mouse; a finger scrolls the list instead. */}
               <span className="hidden mouse:inline">, ou arraste</span>
-            </p>
+            </ModalDescription>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
             <Button

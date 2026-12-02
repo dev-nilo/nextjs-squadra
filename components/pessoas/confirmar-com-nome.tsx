@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
-import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 
 /**
  * For the steps that can't be undone by the same person (handing the fut
@@ -52,10 +52,13 @@ export function ConfirmarComNome({
       }}
     >
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">{titulo}</h2>
+        <ModalTitle>{titulo}</ModalTitle>
       </ModalHeader>
       <ModalBody className="flex flex-col gap-4">
-        <div className="text-sm text-default-600">{explicacao}</div>
+        {/* What's at stake, read out with the title as the modal opens. */}
+        <ModalDescription asChild className="text-sm text-default-600">
+          <div>{explicacao}</div>
+        </ModalDescription>
         {erro && <Alert tone="danger">{erro}</Alert>}
         <Input
           label={`Digite "${nome}" pra confirmar`}

@@ -8,7 +8,7 @@ import { processImage } from "@/lib/player-image-processing";
 import { DEFAULT_ATTRIBUTES, calculateOVR } from "@/lib/jogador";
 import { StatSlider } from "./StatSlider";
 import { toast } from "sonner";
-import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
@@ -94,9 +94,9 @@ export const PlayerModal = ({ isOpen, onClose, onSave, initialData }: PlayerModa
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} className="max-w-3xl">
+    <Modal isOpen={isOpen} onClose={onClose} className="max-w-3xl" semDescricao>
       <ModalHeader>
-        <h2 className="text-title">{initialData ? "Editar carta" : "Nova carta"}</h2>
+        <ModalTitle>{initialData ? "Editar carta" : "Nova carta"}</ModalTitle>
       </ModalHeader>
 
       <ModalBody>

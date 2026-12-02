@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { Player } from "@/types";
 import { importPlayersFromCsv } from "@/lib/csv-import";
-import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
 import { Alert } from "@/components/ui/alert";
 
@@ -86,10 +86,10 @@ export function ImportCsvModal({ isOpen, onClose, onImport }: ImportCsvModalProp
   return (
     <Modal isOpen={isOpen} onClose={handleClose} className="max-w-lg">
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">Importar CSV</h2>
-        <p className="text-muted">
+        <ModalTitle>Importar CSV</ModalTitle>
+        <ModalDescription>
           Em UTF-8, com os cabeçalhos JOGADOR, VEL, RES, CHU, PAS, POS, DEF, DRI e FIS, em qualquer ordem.
-        </p>
+        </ModalDescription>
       </ModalHeader>
 
       <ModalBody className="flex flex-col gap-4">

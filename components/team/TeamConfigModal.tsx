@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { Shuffle } from "lucide-react";
-import { Modal, ModalHeader, ModalBody, ModalFooter } from "@/components/ui/modal";
+import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
 import { MAX_TIMES, MIN_TIMES } from "@/lib/sorteio-partida";
 
@@ -78,8 +78,8 @@ export const TeamConfigModal = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} className="max-w-md">
       <ModalHeader className="flex flex-col gap-1">
-        <h2 className="text-title">Quantos times?</h2>
-        <p className="text-muted">E o mínimo de jogadores em cada. Quem sobrar também entra num time.</p>
+        <ModalTitle>Quantos times?</ModalTitle>
+        <ModalDescription>E o mínimo de jogadores em cada. Quem sobrar também entra num time.</ModalDescription>
       </ModalHeader>
 
       <ModalBody className="flex flex-col gap-5">
