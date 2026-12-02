@@ -18,6 +18,11 @@ updates:
         # Still 0.x: their "minor" bumps may break, so each comes on its own
         # instead of holding up the whole weekly group.
         exclude-patterns: ["@supabase/ssr", "lucide-react"]
+    ignore:
+      # TypeScript 7 breaks lint and the build: typescript-eslint doesn't
+      # support it yet (#163). Remove this once typescript-eslint does.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
