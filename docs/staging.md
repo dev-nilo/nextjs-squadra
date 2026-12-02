@@ -84,6 +84,7 @@ Until this is done, `migrate-production` refuses to run: its dry run would inclu
 - **Merge to `main`**: `migrate-production` pushes the same migrations to production, then `deploy-production` deploys the app. Vercel's own Git deploy is off for `main` (`vercel.json`), so the new code never goes live before the schema it needs. If a migration fails, production keeps running the previous deploy.
 - **Staging drifted** (an abandoned PR left a migration behind, or test data piled up): Actions → Staging → Run workflow → **reset**.
 - **Keep-alive**: the Staging workflow touches the database every Monday so the free project doesn't pause.
+- **Lost push**: a GitHub Actions incident can swallow a push to `main`, leaving production behind with no run to show it (#118, #160). The **Main watch** workflow checks `main`'s HEAD every hour. If no CI run exists for it, it starts one and fails, so GitHub emails you. Approve `Migrate production` when that run asks for it. Until the SHA has a run, the watch dispatches again each hour, so after a long outage you may get two runs for the same commit; approve both, the second has nothing to migrate.
 
 Staging is shared by every open PR. Two PRs adding migrations at once both land there. That's fine for a solo project; reset staging if it gets confusing.
 

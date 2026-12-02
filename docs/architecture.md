@@ -326,6 +326,7 @@ flowchart LR
 
 - Three environments: local (Docker Supabase), staging (a shared Supabase project that every PR preview points at), production. See [`docs/staging.md`](staging.md).
 - Production code ships only after its migrations, so every migration must work with the code deployed before it (expand/contract).
+- An hourly Main watch workflow starts CI on `main` when its HEAD has no run, which is how a push lost in a GitHub Actions incident still reaches production.
 - Tests: about 190 unit cases (pure `lib/` logic), about 160 integration cases against a real database (RLS, functions, locks, Storage, Realtime), about 45 Playwright tests over four device profiles, including axe and security headers. There are no component or hook tests.
 
 ## 11. Known debts
