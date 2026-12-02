@@ -172,8 +172,9 @@
   --accent-foreground: 20 33 61;
 
   /* Gramado: artificial-turf green, only for Sorteio actions. Navy text on it (5.4:1). */
-  --secondary: 67 170 84;
-  --secondary-foreground: 20 33 61;
+  /* A real pitch by day, deep enough for Giz text (5.5:1) and as text on Giz. */
+  --secondary: 38 112 56;
+  --secondary-foreground: 242 244 247;
   --success: 31 122 92;
   --success-foreground: 255 255 255;
   --warning: 214 148 40;
@@ -196,7 +197,7 @@
   --background: 20 33 61;
   --foreground: 242 244 247;
   --divider: 40 56 92;
-  --focus: 150 172 224;
+  --focus: 244 237 224;
   --overlay: 5 8 18;
 
   --brand: 244 237 224;
@@ -233,17 +234,18 @@
   --default: 48 66 108;
   --default-foreground: 242 244 247;
 
-  --primary-50: 24 38 70;
-  --primary-100: 30 46 84;
-  --primary-200: 40 60 108;
-  --primary-300: 62 82 136;
-  --primary-400: 104 126 184;
-  --primary-500: 150 172 224;
-  --primary-600: 178 195 234;
-  --primary-700: 203 215 242;
-  --primary-800: 225 232 248;
-  --primary-900: 240 244 252;
-  --primary: 150 172 224;
+  /* Cream, the logo's other ink: at night the app is navy and cream, like the carta. */
+  --primary-50: 33 45 71;
+  --primary-100: 42 53 77;
+  --primary-200: 60 70 90;
+  --primary-300: 92 98 113;
+  --primary-400: 143 145 151;
+  --primary-500: 244 237 224;
+  --primary-600: 250 246 238;
+  --primary-700: 255 252 246;
+  --primary-800: 255 253 250;
+  --primary-900: 255 255 255;
+  --primary: 244 237 224;
   --primary-foreground: 20 33 61;
 
   --accent: 255 122 64;
