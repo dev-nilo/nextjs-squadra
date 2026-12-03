@@ -16,7 +16,7 @@ import type { Player } from "@/types";
 import { Button } from "@/compartilhado/ui/button";
 import { MenuDeAcoes, type AcaoDoMenu } from "@/compartilhado/ui/menu";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { Select } from "@/compartilhado/ui/select";
 import { Logo } from "@/components/ui/logo";
 import { PlayerCard } from "@/components/player/PlayerCard";
 import { PlayerModal } from "@/components/player/PlayerModal";

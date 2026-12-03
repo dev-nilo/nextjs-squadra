@@ -12,7 +12,7 @@ import { Modal, ModalHeader, ModalTitle, ModalBody, ModalFooter } from "@/compar
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import { Select } from "@/compartilhado/ui/select";
 
 interface PlayerModalProps {
   isOpen: boolean;
