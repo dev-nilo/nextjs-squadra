@@ -15,7 +15,10 @@ name: Main watch
 on:
   schedule:
     # Hourly, off the hour: runs at the top of the hour are the most delayed.
-    - cron: "17 * * * *"
+    # The first cron ("17 * * * *") landed during a GitHub incident and never
+    # fired, not even after disabling and re-enabling the workflow. Changing
+    # the line makes GitHub register the schedule again.
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
