@@ -3,7 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { criarMeuJogador, vincularJogador } from "@/app/actions/vinculo";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/compartilhado/ui/input";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";

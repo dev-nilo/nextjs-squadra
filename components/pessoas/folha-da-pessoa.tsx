@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { mudarPapel, passarPosse, removerDoFut } from "@/app/actions/pessoas";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import type { Participacao } from "@/lib/grupo";

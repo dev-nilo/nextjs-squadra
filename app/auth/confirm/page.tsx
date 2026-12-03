@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/compartilhado/ui/button";
 import { toast } from "sonner";
 import { LoadingState } from "@/components/ui/full-screen-loader";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Logo } from "@/components/ui/logo";
 import { createClient } from "@/lib/supabase/client";
 import { concluirConfirmacao, decodeAuthDescription, explicarErro, mostrarAviso, toSessaoAuth } from "@/lib/sessao";

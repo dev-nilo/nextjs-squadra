@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { criarGrupo, type CriarGrupoState } from "@/app/actions/grupo";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { UserMenu } from "@/components/auth/user-menu";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/compartilhado/ui/input";
 import { Logo } from "@/components/ui/logo";

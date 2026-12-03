@@ -5,7 +5,7 @@ import type { Player } from "@/types";
 import { importPlayersFromCsv } from "@/lib/csv-import";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 
 interface ImportCsvModalProps {
   isOpen: boolean;
