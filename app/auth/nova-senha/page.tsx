@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { LoadingState } from "@/components/ui/full-screen-loader";
 import { Logo } from "@/components/ui/logo";
-import { PasswordInput } from "@/components/ui/password-input";
+import { PasswordInput } from "@/compartilhado/ui/password-input";
 import { createClient } from "@/lib/supabase/client";
 import { applySessaoToast, definirNovaSenha, toSessaoAuth, veioDeUmLink } from "@/lib/sessao";
 

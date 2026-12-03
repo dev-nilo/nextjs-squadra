@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/compartilhado/ui/input";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { doCampoDeData, paraCampoDeData } from "@/lib/partida";
 

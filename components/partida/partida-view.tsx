@@ -20,7 +20,7 @@ import { cancelarPartida, editarPartida, responderPresenca } from "@/app/actions
 import { PartidaForm } from "@/components/partida/partida-form";
 import { SorteioDaPartida } from "@/components/partida/sorteio-da-partida";
 import { Button } from "@/compartilhado/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/compartilhado/ui/input";
 import { MenuDeAcoes } from "@/compartilhado/ui/menu";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import type { Participacao } from "@/lib/grupo";

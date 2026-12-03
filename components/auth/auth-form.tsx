@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { Button } from "@/compartilhado/ui/button";
-import { Input } from "@/components/ui/input";
-import { PasswordInput } from "@/components/ui/password-input";
+import { Input } from "@/compartilhado/ui/input";
+import { PasswordInput } from "@/compartilhado/ui/password-input";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { getEmailRedirectTo } from "@/lib/auth-url";
