@@ -117,7 +117,7 @@ The **only exception** is the Jogador card (`PlayerCard`): its radii are in `cqw
 
 ## Primitives (`src/compartilhado/ui/`, moving from `components/ui/`)
 
-They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's behaviour to get right (focus, keyboard, ARIA), with the same look (#149). Moved so far: `Button`, the menu, `Modal`. Each has component tests next to it.
+They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's behaviour to get right (focus, keyboard, ARIA), with the same look (#149). Moved so far: `Button`, the menu, `Modal`, `Select`. `Select` stays a native `<select>` on purpose: on a phone it opens the system's own picker (the iPhone's wheel, Android's list), with keyboard and screen readers for free, which a drawn listbox would take away. Each has component tests next to it.
 
 | Primitive | Notes |
 |-----------|-------|

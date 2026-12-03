@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/components/ui/input";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
-import { Select } from "@/components/ui/select";
+import { Select } from "@/compartilhado/ui/select";
 import { POSITIONS } from "@/lib/constants";
 import { semConta } from "@/lib/vinculo";
 import type { Player } from "@/types";

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { moverNoSorteio, publicarSorteio, sortearDaPartida } from "@/app/actions/sorteio";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
-import { Select } from "@/components/ui/select";
+import { Select } from "@/compartilhado/ui/select";
 import { useFocoAoMover } from "@/hooks/use-foco-ao-mover";
 import { MoverJogador } from "@/components/team/mover-jogador";
 import { getTeamPresentation } from "@/lib/constants";
