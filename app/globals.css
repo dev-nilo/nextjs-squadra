@@ -70,8 +70,10 @@
   --color-secondary: rgb(var(--secondary));
   --color-secondary-foreground: rgb(var(--secondary-foreground));
   --color-success: rgb(var(--success));
+  --color-success-600: rgb(var(--success-600));
   --color-success-foreground: rgb(var(--success-foreground));
   --color-danger: rgb(var(--danger));
+  --color-danger-600: rgb(var(--danger-600));
   --color-danger-foreground: rgb(var(--danger-foreground));
   --color-warning: rgb(var(--warning));
   --color-warning-600: rgb(var(--warning-600));
@@ -176,11 +178,13 @@
   --secondary: 38 112 56;
   --secondary-foreground: 242 244 247;
   --success: 31 122 92;
+  --success-600: 24 104 78;
   --success-foreground: 255 255 255;
   --warning: 214 148 40;
   --warning-600: 142 92 16;
   --warning-foreground: 18 27 48;
   --danger: 178 50 40;
+  --danger-600: 178 50 40;
   --danger-foreground: 255 255 255;
 
   /* Team colors: vintage kit colors, assigned by Time index. Not semantic. */
@@ -254,11 +258,13 @@
   --secondary: 95 196 110;
   --secondary-foreground: 20 33 61;
   --success: 86 190 150;
+  --success-600: 86 190 150;
   --success-foreground: 20 33 61;
   --warning: 232 170 70;
   --warning-600: 240 192 112;
   --warning-foreground: 20 33 61;
   --danger: 236 112 98;
+  --danger-600: 244 138 126;
   --danger-foreground: 20 33 61;
 
   --team-1: 150 172 224;
@@ -279,7 +285,7 @@ html [data-sonner-toaster][data-sonner-theme] {
 
   --success-bg: color-mix(in srgb, rgb(var(--success)) 12%, rgb(var(--content1)));
   --success-border: color-mix(in srgb, rgb(var(--success)) 30%, rgb(var(--content1)));
-  --success-text: rgb(var(--success));
+  --success-text: rgb(var(--success-600));
 
   --info-bg: color-mix(in srgb, rgb(var(--primary)) 12%, rgb(var(--content1)));
   --info-border: color-mix(in srgb, rgb(var(--primary)) 30%, rgb(var(--content1)));
@@ -291,7 +297,7 @@ html [data-sonner-toaster][data-sonner-theme] {
 
   --error-bg: color-mix(in srgb, rgb(var(--danger)) 12%, rgb(var(--content1)));
   --error-border: color-mix(in srgb, rgb(var(--danger)) 30%, rgb(var(--content1)));
-  --error-text: rgb(var(--danger));
+  --error-text: rgb(var(--danger-600));
 }
 
 @layer components {

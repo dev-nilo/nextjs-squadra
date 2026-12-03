@@ -55,9 +55,9 @@ The mark is **Meio-campo**: the pitch's center circle seen from above, split by 
 | `primary` (+ `50…900`) | Navy `#14213D` in light; in dark the logo's cream `#F4EDE0` with navy text (13.7:1), so the night app is navy and cream like the carta, and no outside blue comes in (a periwinkle until Dec 2026). Main action, selection, focus. `primary-600` is the solid hover. |
 | `accent` / `accent-foreground` | Colete `#FF5B14` (`#FF7A40` in dark), the fluorescent bib that splits teams in a pelada. **"You / live / active" only**: the active tab's underline, the "Você" badge, the "Ao vivo" dot, the "Qual desses é você?" banner (`bg-accent/10`) and the logo's center spot. A fill under navy text (`accent-foreground`, 5.1:1) or a non-text mark. **Never as text on Giz** (2.8:1); Colete text only on navy. Never for actions (`primary`) or errors (`danger`). |
 | `secondary` | Gramado: a real pitch `#267038` with Giz text by day (5.5:1, also as text on Giz); the bright turf under floodlights `#5FC46E` with navy text in dark. **Reserved for Sorteio actions** ("Sortear times", "Sortear", "Sortear de novo"). |
-| `danger` | Brick red. Destructive actions and errors |
+| `danger` / `danger-600` | Brick red. Destructive actions and errors (`danger-600` for text on `danger/10`: lighter in dark, where `danger` on its tint in a modal is 4.2:1) |
 | `warning` / `warning-600` | Ochre. Warnings (`warning-600` for text on `warning/10`) |
-| `success` | Deep teal-green, kept distinct from Gramado by its blue. Positive confirmation |
+| `success` / `success-600` | Deep teal-green, kept distinct from Gramado by its blue. Positive confirmation (`success-600` for text on `success/10`: darker in light, where `success` on its tint is 4.3:1) |
 | `overlay` | Modal backdrop scrim (near-black navy in both themes), used as `bg-overlay/50` on the modal's overlay |
 | `team-1…6` | Vintage kit colors for Times, by index: navy, brick, pitch green, ochre, petrol, wine. Lighter in dark. **Only** for team identity (the crest), never semantic. |
 
@@ -129,7 +129,7 @@ They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's
 | `MoverJogador` | Moves a Jogador to another Time: a 32px two-arrow mark (`ArrowLeftRight`) with the native `<select>` invisible over it (16px text, 44px tap area). A tap opens the phone's own picker, and the row keeps its width for the name. Used in the Partida's Sorteio and the quick one. |
 | `Surface` | Page-level card: `rounded-2xl bg-content1 shadow-2xl p-4 sm:p-6`. Use for any standalone content block outside a modal. |
 | `TelaDeAviso` | A screen that stands in for a page: a failed load, an address that doesn't exist, a fut you're not in, a dead invite (`error`, `global-error`, `not-found`, `ErroAoAbrirFut`, `FutNaoEncontrado`, the invite's problems). The mark, one `.text-title`, one `.text-muted` sentence on what happened, then the way out: "Tentar de novo" (primary, `lg`, `radius="full"`) when trying again can help, and always a link to `/` ("Ir pro meu fut"; "Ir pro Squadra" on an invite, where the person may have no fut yet), so the installed app never ends in a dead end. `public/offline.html` is the same screen by hand. |
-| `Alert` | Inline status box, `tone`: `danger` · `warning` · `success` · `info`. `rounded-lg`, `bg-<tone>/10`, `text-sm font-medium`. Use instead of hand-rolled colored boxes. Only `danger` is `role="alert"` (it interrupts a screen reader); the other tones are `role="status"`. |
+| `Alert` | Inline status box, `tone`: `danger` · `warning` · `success` · `info`. `rounded-lg`, `bg-<tone>/10`, `text-sm font-medium`. Use instead of hand-rolled colored boxes. Text is the tone's `-600` shade (4.5:1 or more on its tint, on the page and in a modal). Only `danger` is `role="alert"` (it interrupts a screen reader); the other tones are `role="status"`. |
 | `FullScreenLoader` | Centered coin-tossing mark + label on `bg-background`, full viewport. The only loading state for routes and route-level fallbacks. |
 | `PlayerAvatar` | Round avatar with image → icon → initials fallback. |
 | `Logo`, `BrandLockup` | See **Brand**. |
