@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { Modal, ModalHeader, ModalTitle, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/compartilhado/ui/input";
 import { Select } from "@/compartilhado/ui/select";
 
 interface PlayerModalProps {

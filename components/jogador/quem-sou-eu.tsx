@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { criarMeuJogador, vincularJogador } from "@/app/actions/vinculo";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/compartilhado/ui/input";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@/compartilhado/ui/modal";
 import { Select } from "@/compartilhado/ui/select";
 import { POSITIONS } from "@/lib/constants";

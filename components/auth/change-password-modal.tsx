@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { applySessaoToast, changePassword, toSessaoAuth } from "@/lib/sessao";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalBody, ModalFooter } from "@/compartilhado/ui/modal";
 import { Button } from "@/compartilhado/ui/button";
-import { PasswordInput } from "@/components/ui/password-input";
+import { PasswordInput } from "@/compartilhado/ui/password-input";
 
 interface ChangePasswordModalProps {
   open: boolean;
