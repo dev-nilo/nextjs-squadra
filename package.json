@@ -24,7 +24,7 @@
     "db:types": "supabase gen types typescript --local --schema public > lib/supabase/tipos-do-banco.ts && prettier --write lib/supabase/tipos-do-banco.ts"
   },
   "dependencies": {
-    "@sentry/nextjs": "^11.19.0",
+    "@sentry/nextjs": "^11.20.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "@vercel/analytics": "2.0.1",
