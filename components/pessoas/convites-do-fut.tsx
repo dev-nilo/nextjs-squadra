@@ -4,7 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { Check, Copy, Link2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { criarConvite, revogarConvite, type Convite } from "@/app/actions/convite";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { caminhoDoConvite } from "@/lib/convite";
 import type { Participacao } from "@/lib/grupo";

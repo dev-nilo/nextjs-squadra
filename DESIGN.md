@@ -117,7 +117,7 @@ The **only exception** is the Jogador card (`PlayerCard`): its radii are in `cqw
 
 ## Primitives (`src/compartilhado/ui/`, moving from `components/ui/`)
 
-They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's behaviour to get right (focus, keyboard, ARIA), with the same look (#149). Moved so far: `Button`, the menu, `Modal`, `Select`, `Input`, `PasswordInput`. `Select` stays a native `<select>` on purpose: on a phone it opens the system's own picker (the iPhone's wheel, Android's list), with keyboard and screen readers for free, which a drawn listbox would take away. `Input` stays a native `<input>` for the same reason (the phone's keyboard, autofill). Each has component tests next to it.
+They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's behaviour to get right (focus, keyboard, ARIA), with the same look (#149). Moved so far: `Button`, the menu, `Modal`, `Select`, `Input`, `PasswordInput`, `Alert`. `Select` stays a native `<select>` on purpose: on a phone it opens the system's own picker (the iPhone's wheel, Android's list), with keyboard and screen readers for free, which a drawn listbox would take away. `Input` stays a native `<input>` for the same reason (the phone's keyboard, autofill). Each has component tests next to it.
 
 | Primitive | Notes |
 |-----------|-------|
@@ -129,7 +129,7 @@ They move one by one to `src/compartilhado/ui/`, built on Radix UI where there's
 | `MoverJogador` | Moves a Jogador to another Time: a 32px two-arrow mark (`ArrowLeftRight`) with the native `<select>` invisible over it (16px text, 44px tap area). A tap opens the phone's own picker, and the row keeps its width for the name. Used in the Partida's Sorteio and the quick one. |
 | `Surface` | Page-level card: `rounded-2xl bg-content1 shadow-2xl p-4 sm:p-6`. Use for any standalone content block outside a modal. |
 | `TelaDeAviso` | A screen that stands in for a page: a failed load, an address that doesn't exist, a fut you're not in, a dead invite (`error`, `global-error`, `not-found`, `ErroAoAbrirFut`, `FutNaoEncontrado`, the invite's problems). The mark, one `.text-title`, one `.text-muted` sentence on what happened, then the way out: "Tentar de novo" (primary, `lg`, `radius="full"`) when trying again can help, and always a link to `/` ("Ir pro meu fut"; "Ir pro Squadra" on an invite, where the person may have no fut yet), so the installed app never ends in a dead end. `public/offline.html` is the same screen by hand. |
-| `Alert` | Inline status box, `tone`: `danger` · `warning` · `success` · `info`. `rounded-lg`, `bg-<tone>/10`, `text-sm font-medium`. Use instead of hand-rolled colored boxes. |
+| `Alert` | Inline status box, `tone`: `danger` · `warning` · `success` · `info`. `rounded-lg`, `bg-<tone>/10`, `text-sm font-medium`. Use instead of hand-rolled colored boxes. Only `danger` is `role="alert"` (it interrupts a screen reader); the other tones are `role="status"`. |
 | `FullScreenLoader` | Centered coin-tossing mark + label on `bg-background`, full viewport. The only loading state for routes and route-level fallbacks. |
 | `PlayerAvatar` | Round avatar with image → icon → initials fallback. |
 | `Logo`, `BrandLockup` | See **Brand**. |

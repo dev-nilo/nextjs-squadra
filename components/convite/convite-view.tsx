@@ -7,7 +7,7 @@ import { AuthErrorWatcher } from "@/components/auth/auth-error-watcher";
 import { AuthPanel } from "@/components/auth/auth-panel";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { UserMenu } from "@/components/auth/user-menu";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { FullScreenLoader } from "@/components/ui/full-screen-loader";
 import { Logo } from "@/components/ui/logo";

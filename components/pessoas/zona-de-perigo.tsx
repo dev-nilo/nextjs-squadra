@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { excluirFut, renomearFut } from "@/app/actions/pessoas";
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "@/compartilhado/ui/alert";
 import { Button } from "@/compartilhado/ui/button";
 import { Input } from "@/compartilhado/ui/input";
 import type { Participacao } from "@/lib/grupo";
