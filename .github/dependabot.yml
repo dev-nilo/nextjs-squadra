@@ -15,9 +15,9 @@ updates:
     groups:
       npm-minor-e-patch:
         update-types: [minor, patch]
-        # Still 0.x: their "minor" bumps may break, so each comes on its own
+        # Still 0.x: its "minor" bumps may break, so each comes on its own
         # instead of holding up the whole weekly group.
-        exclude-patterns: ["@supabase/ssr", "lucide-react"]
+        exclude-patterns: ["@supabase/ssr"]
     ignore:
       # TypeScript 7 breaks lint and the build: typescript-eslint doesn't
       # support it yet (#163). Remove this once typescript-eslint does.
