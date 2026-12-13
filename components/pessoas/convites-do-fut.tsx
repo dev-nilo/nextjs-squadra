@@ -106,7 +106,7 @@ export function ConvitesDoFut({ grupo }: { grupo: Participacao }) {
       ) : (
         <ul className="flex flex-col gap-2" aria-label="Links ativos">
           {convites.map((convite) => (
-            <li key={convite.id} className="flex flex-col gap-2 rounded-2xl border border-divider bg-content1 p-3">
+            <li key={convite.id} className="flex flex-col gap-2 border-2 border-tinta bg-content1 p-3">
               <label className="flex flex-col gap-1">
                 <span className="text-xs font-medium text-default-500">
                   Link de convite, vale até {dataCurta.format(new Date(convite.expira_em))}
@@ -115,7 +115,7 @@ export function ConvitesDoFut({ grupo }: { grupo: Participacao }) {
                   readOnly
                   value={link(convite.token)}
                   onFocus={(e) => e.currentTarget.select()}
-                  className="w-full truncate rounded-lg border border-default-200 bg-default-50 px-2 py-1.5 font-mono text-base text-foreground mouse:text-xs focus:outline-hidden focus:ring-2 focus:ring-primary"
+                  className="w-full truncate border-2 border-tinta bg-content1 px-2 py-1.5 font-mono text-base text-foreground mouse:text-xs focus:outline-hidden focus:shadow-duro-sm"
                 />
               </label>
               <div className="flex flex-wrap gap-2">

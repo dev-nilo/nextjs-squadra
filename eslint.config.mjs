@@ -2,12 +2,17 @@ import nextConfig from "eslint-config-next";
 import prettierConfig from "eslint-config-prettier/flat";
 import { fronteiras, uiSemSupabase } from "./eslint.fronteiras.mjs";
 
-// DESIGN.md: only design tokens. Bans raw Tailwind palette colors,
-// arbitrary hex colors and arbitrary pixel font sizes in class strings.
+// DESIGN.md: only design tokens. Bans raw Tailwind palette colors, arbitrary hex
+// colors, arbitrary pixel font sizes, soft radii and soft shadows in class strings.
 const RAW_PALETTE =
   "(bg|text|border|ring|ring-offset|from|via|to|fill|stroke|outline|divide|placeholder|shadow|accent|caret|decoration)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)\\b";
 const ARBITRARY_HEX = "-\\[#[0-9a-fA-F]{3,8}\\]";
 const ARBITRARY_FONT_SIZE = "text-\\[\\d+(\\.\\d+)?(px|rem)\\]";
+// Neobrutalism (#183): radius 0 and hard shadows. A named radius below rounded-full is
+// banned (rounded-full stays for avatars; the figurinha's cqw radii are arbitrary values),
+// and so are Tailwind's soft shadows (shadow-duro-sm, shadow-duro, shadow-duro-lg instead).
+const SOFT_RADIUS = "(^|[\\s:])rounded(-(t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(-(xs|sm|md|lg|xl|2xl|3xl|4xl))?($|\\s)";
+const SOFT_SHADOW = "(^|[\\s:])shadow(-(2xs|xs|sm|md|lg|xl|2xl))?($|\\s)";
 
 const designTokenRule = (pattern, message) => [
   { selector: `Literal[value=/${pattern}/]`, message },
@@ -21,6 +26,8 @@ const eslintConfig = [
   ...nextConfig,
   {
     files: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
+    // Test names are prose ("the rounded mean"), and tests don't style anything.
+    ignores: ["**/*.test.{ts,tsx}"],
     rules: {
       "no-restricted-syntax": [
         "error",
@@ -29,6 +36,11 @@ const eslintConfig = [
         ...designTokenRule(
           ARBITRARY_FONT_SIZE,
           "Use the type scale (see DESIGN.md), e.g. text-2xs, not an arbitrary font size.",
+        ),
+        ...designTokenRule(SOFT_RADIUS, "Radius is 0 (see DESIGN.md): drop rounded-*; only avatars are rounded-full."),
+        ...designTokenRule(
+          SOFT_SHADOW,
+          "Use a hard shadow (shadow-duro-sm, shadow-duro, shadow-duro-lg; see DESIGN.md).",
         ),
       ],
     },

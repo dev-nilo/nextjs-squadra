@@ -119,7 +119,7 @@ function ItemDaPartida({
     <li aria-label={`Partida de ${formatarInicio(partida.inicio)}`} className="flex flex-col gap-2">
       <Link
         href={`/g/${slug}/partidas/${partida.id}`}
-        className="flex items-center justify-between gap-3 rounded-2xl border border-divider bg-content1 p-4 transition-colors hover:border-primary/50"
+        className="flex items-center justify-between gap-3 border-2 border-tinta bg-content1 p-4 transition-colors hover:border-primary/50"
       >
         <span className="flex min-w-0 flex-col gap-1">
           {/* Cancelled: the date struck through and the "Cancelada" pill, no fading, so every line keeps AA contrast. */}
@@ -134,7 +134,7 @@ function ItemDaPartida({
         </span>
         <span className="flex shrink-0 items-center gap-2 text-sm">
           {rotulo ? (
-            <span className="rounded-full bg-default-100 px-2 py-0.5 text-xs font-semibold text-default-600">
+            <span className="border-2 border-tinta bg-content1 px-2 py-0.5 text-xs font-semibold text-foreground">
               {rotulo}
             </span>
           ) : (
@@ -179,7 +179,7 @@ function Frequencia({ linhas }: { linhas: FrequenciaDoJogador[] }) {
           Nas últimas 10 partidas, desde que cada um entrou no elenco. Lista de espera conta como falta.
         </p>
       </div>
-      <ul className="flex flex-col divide-y divide-divider rounded-2xl border border-divider bg-content1">
+      <ul className="flex flex-col divide-y divide-divider border-2 border-tinta bg-content1">
         {linhas.map((l) => (
           // Phones: the name and the number on one line, the bar under them across the row.
           // From sm up: name, bar, number side by side.
@@ -191,9 +191,9 @@ function Frequencia({ linhas }: { linhas: FrequenciaDoJogador[] }) {
             <span className="min-w-0 flex-1 truncate font-semibold text-foreground sm:w-40 sm:flex-none">{l.nome}</span>
             <span
               aria-hidden="true"
-              className="order-last h-2 basis-full overflow-hidden rounded-full bg-default-100 sm:order-none sm:basis-auto sm:flex-1"
+              className="order-last h-3 basis-full overflow-hidden border-2 border-tinta bg-content1 sm:order-none sm:basis-auto sm:flex-1"
             >
-              <span className="block h-full rounded-full bg-primary" style={{ width: `${l.frequencia}%` }} />
+              <span className="block h-full bg-primary" style={{ width: `${l.frequencia}%` }} />
             </span>
             <span className="shrink-0 whitespace-nowrap text-right text-sm tabular-nums text-default-600 sm:w-28">
               <span className="font-semibold text-foreground">{l.frequencia}%</span> ({l.presencas} de {l.partidas})

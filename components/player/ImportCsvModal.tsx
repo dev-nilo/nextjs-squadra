@@ -114,7 +114,7 @@ export function ImportCsvModal({ isOpen, onClose, onImport }: ImportCsvModalProp
         {error && <Alert tone="danger">{error}</Alert>}
 
         {preview.length > 0 && (
-          <div className="rounded-xl border border-divider bg-default-50 p-3">
+          <div className="border border-divider bg-default-50 p-3">
             <p className="text-sm font-medium text-foreground mb-2">
               {preview.length === 1 ? "1 jogador pronto" : `${preview.length} jogadores prontos`}
               {skippedRows === 1

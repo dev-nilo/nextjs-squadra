@@ -71,7 +71,7 @@ export function SorteioDaPartida({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-label">Times</h2>
         {sorteio && (
-          <span className="flex items-center gap-1 rounded-full bg-default-100 px-2 py-0.5 text-xs font-semibold text-default-600">
+          <span className="flex items-center gap-1 border-2 border-tinta bg-content1 px-2 py-0.5 text-xs font-semibold text-foreground">
             {publicado ? (
               <>
                 <Lock size={12} aria-hidden="true" /> Publicados
@@ -85,7 +85,7 @@ export function SorteioDaPartida({
 
       {preparando && (
         // The organiser's tools, in a tinted panel of their own: they read as controls, not as one more Time.
-        <div className="flex flex-col gap-2 rounded-2xl bg-default-100 p-3">
+        <div className="flex flex-col gap-2 bg-default-100 p-3">
           {/* On the narrowest phones Sortear drops under the select, full width. */}
           <div className="flex flex-wrap gap-2">
             {/* Under the "Times" heading, the select's own "2 times" says it: no second label on screen. */}
@@ -133,7 +133,7 @@ export function SorteioDaPartida({
         <div className="[container-type:inline-size]">
           <ol className="grid gap-3 [@container(min-width:30rem)]:grid-cols-2">
             {times.map((time, indice) => (
-              <li key={time.name} className="flex flex-col gap-2 rounded-2xl border border-divider bg-content1 p-4">
+              <li key={time.name} className="flex flex-col gap-2 border-2 border-tinta bg-content1 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 font-bold text-foreground">
                     <span aria-hidden="true" className={`h-3 w-3 rounded-full ${getTeamPresentation(indice).crest}`} />

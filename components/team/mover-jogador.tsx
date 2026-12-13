@@ -23,7 +23,7 @@ export const MoverJogador = forwardRef<
   return (
     <span
       data-export-ignore="true"
-      className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-default-200 bg-default-100 text-default-600 has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary"
+      className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center border-2 border-tinta bg-content1 text-foreground has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-tinta"
     >
       <ArrowLeftRight size={16} aria-hidden="true" />
       <select

@@ -27,14 +27,14 @@ export function Select({
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label && (
-        <label htmlFor={selectId} className="text-sm font-medium text-foreground">
+        <label htmlFor={selectId} className="text-sm font-semibold text-foreground">
           {label}
         </label>
       )}
       <div className="relative">
         <select
           id={selectId}
-          className={`peer w-full appearance-none rounded-xl border border-default-200 bg-default-100 pl-3 pr-8 text-foreground focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`peer w-full appearance-none border-2 border-tinta bg-content1 pl-3 pr-8 text-foreground transition-shadow duration-100 focus:outline-none focus:shadow-duro-sm disabled:cursor-not-allowed disabled:opacity-50 ${
             // 16px under a finger, or iOS zooms in on focus (see Input).
             size === "sm" ? "h-8 text-base mouse:text-sm" : "h-10 text-base mouse:text-sm"
           }`}
@@ -45,7 +45,7 @@ export function Select({
         <ChevronDown
           size={16}
           aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-default-400 peer-disabled:opacity-50"
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-foreground peer-disabled:opacity-50"
         />
       </div>
     </div>

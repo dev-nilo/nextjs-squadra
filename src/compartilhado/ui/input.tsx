@@ -44,7 +44,7 @@ export function Input({
   return (
     <div className="flex w-full flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-foreground">
+        <label htmlFor={inputId} className="text-sm font-semibold text-foreground">
           {label}
           {/* Seen, not read: the field itself says it's required. */}
           {obrigatorio && (
@@ -67,7 +67,7 @@ export function Input({
           id={inputId}
           required={obrigatorio}
           disabled={isDisabled || disabled}
-          className={`w-full rounded-xl border border-default-200 bg-default-100 px-3 text-foreground placeholder:text-default-400 focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 ${TAMANHOS[size]} ${startContent ? "pl-9" : ""} ${endContent ? "pr-11" : ""} ${className}`}
+          className={`w-full border-2 border-tinta bg-content1 px-3 text-foreground placeholder:text-default-400 transition-shadow duration-100 focus:outline-none focus:shadow-duro-sm disabled:cursor-not-allowed disabled:opacity-50 ${TAMANHOS[size]} ${startContent ? "pl-9" : ""} ${endContent ? "pr-11" : ""} ${className}`}
           {...props}
         />
         {endContent && <span className="absolute right-1.5 top-1/2 -translate-y-1/2">{endContent}</span>}

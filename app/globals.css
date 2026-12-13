@@ -78,6 +78,17 @@
   --color-warning: rgb(var(--warning));
   --color-warning-600: rgb(var(--warning-600));
   --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-tinta: rgb(var(--tinta));
+
+  /*
+   * Neobrutalism (#183): one stroke colour, tinta (navy by day, cream at night), and hard
+   * shadows in it with no blur. Three depths: sm for chips and small buttons, the default
+   * for buttons and cards, lg for what floats (menus, modals). Tailwind's soft shadows and
+   * rounded-* below rounded-full are banned by ESLint; see DESIGN.md.
+   */
+  --shadow-duro-sm: 2px 2px 0 0 rgb(var(--tinta));
+  --shadow-duro: 4px 4px 0 0 rgb(var(--tinta));
+  --shadow-duro-lg: 6px 6px 0 0 rgb(var(--tinta));
 }
 
 /* A mouse or trackpad, not a finger: `mouse:text-sm`. Never decide that by width. */
@@ -116,7 +127,8 @@
 :root {
   --background: 242 244 247;
   --foreground: 18 27 48;
-  --divider: 221 226 234;
+  --tinta: 20 33 61;
+  --divider: 20 33 61;
   --focus: 20 33 61;
   --overlay: 5 8 18;
 
@@ -200,7 +212,8 @@
 .dark {
   --background: 20 33 61;
   --foreground: 242 244 247;
-  --divider: 40 56 92;
+  --tinta: 244 237 224;
+  --divider: 244 237 224;
   --focus: 244 237 224;
   --overlay: 5 8 18;
 
@@ -279,8 +292,9 @@
 html [data-sonner-toaster][data-sonner-theme] {
   --normal-bg: rgb(var(--content1));
   --normal-bg-hover: rgb(var(--content2));
-  --normal-border: rgb(var(--divider));
-  --normal-border-hover: rgb(var(--default-300));
+  --normal-border: rgb(var(--tinta));
+  --normal-border-hover: rgb(var(--tinta));
+  --border-radius: 0;
   --normal-text: rgb(var(--foreground));
 
   --success-bg: color-mix(in srgb, rgb(var(--success)) 12%, rgb(var(--content1)));
@@ -302,8 +316,11 @@ html [data-sonner-toaster][data-sonner-theme] {
 
 @layer components {
   /* Type scale (Bringhurst): 12 · 14 · 16 · 18 · 24 · 36 · 48. See DESIGN.md. */
+  /* Titles in the numerals' cut (wdth 75, 800): the loud face; the body stays quiet. */
   .text-title {
-    @apply text-2xl font-bold tracking-tight text-foreground;
+    @apply text-2xl tracking-tight text-foreground;
+    font-variation-settings: "wdth" 75;
+    font-weight: 800;
   }
   .text-section {
     @apply text-lg font-semibold text-foreground;
@@ -351,27 +368,27 @@ html [data-sonner-toaster][data-sonner-theme] {
     position: absolute;
     inset: -12px -8px;
   }
-  /* A range slider: a thin track, and a 24px thumb inside a 44px-tall touch area. */
+  /* A range slider: a 4px track in the stroke, and a 24px thumb inside a 44px-tall touch area. */
   .slider {
     @apply h-11 cursor-pointer appearance-none bg-transparent focus:outline-hidden;
   }
   .slider::-webkit-slider-runnable-track {
-    @apply h-1.5 rounded-full bg-default-200;
+    @apply h-1 bg-tinta;
   }
   .slider::-moz-range-track {
-    @apply h-1.5 rounded-full bg-default-200;
+    @apply h-1 bg-tinta;
   }
   .slider::-webkit-slider-thumb {
-    @apply -mt-[9px] h-6 w-6 appearance-none rounded-full border-[3px] border-content1 bg-primary shadow-xs;
+    @apply -mt-[10px] h-6 w-6 appearance-none border-2 border-tinta bg-content1 shadow-duro-sm;
   }
   .slider::-moz-range-thumb {
-    @apply h-6 w-6 rounded-full border-[3px] border-content1 bg-primary shadow-xs;
+    @apply h-6 w-6 rounded-none border-2 border-tinta bg-content1 shadow-duro-sm;
   }
   .slider:focus-visible::-webkit-slider-thumb {
-    @apply ring-2 ring-primary ring-offset-2 ring-offset-content1;
+    @apply outline-3 outline-offset-3 outline-tinta;
   }
   .slider:focus-visible::-moz-range-thumb {
-    @apply ring-2 ring-primary ring-offset-2 ring-offset-content1;
+    @apply outline-3 outline-offset-3 outline-tinta;
   }
   /* Inside the navy panel the mark inverts, as on the dark canvas. */
   .on-panel {
@@ -394,6 +411,12 @@ html [data-sonner-toaster][data-sonner-theme] {
       overscroll-behavior-y: none;
     }
   }
+}
+
+/* Sonner's toasts in the one stroke, with the default hard shadow. */
+html [data-sonner-toaster] [data-sonner-toast] {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 0 rgb(var(--tinta));
 }
 
 /* A phone's sheet coming up from the bottom (Modal, below sm). */

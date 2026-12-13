@@ -136,7 +136,7 @@ export function PartidaView({
       {!naInicio && (
         <Link
           href={`${fut}/partidas`}
-          className="flex w-fit items-center gap-1 text-sm font-medium text-default-500 hover:text-foreground area-de-toque rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex w-fit items-center gap-1 text-sm font-medium text-default-500 hover:text-foreground area-de-toque focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
         >
           <ArrowLeft size={16} aria-hidden="true" /> Partidas
         </Link>
@@ -151,10 +151,7 @@ export function PartidaView({
         }
       >
         <div className="flex flex-col gap-6">
-          <section
-            aria-label="Partida"
-            className="flex flex-col gap-4 rounded-2xl border border-divider bg-content1 p-4 sm:p-5"
-          >
+          <section aria-label="Partida" className="flex flex-col gap-4 border-2 border-tinta bg-content1 p-4 sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
                 {/* A kicker over the date, not a section: small and grey. */}
@@ -325,7 +322,7 @@ function SuaPresenca({
         <p className="font-semibold text-foreground">Escolha seu jogador para responder.</p>
         <Link
           href={escolherHref}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-center text-base font-medium sm:px-6 text-primary-foreground transition-colors hover:bg-primary-600 active:bg-primary-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-tinta bg-primary px-4 py-2 text-center text-base font-semibold text-primary-foreground shadow-duro transition-all duration-100 active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 mouse:hover:shadow-duro-lg motion-safe:mouse:hover:-translate-x-0.5 motion-safe:mouse:hover:-translate-y-0.5 sm:px-6 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
         >
           <UserCheck size={18} aria-hidden="true" /> Escolher meu jogador
         </Link>
@@ -372,7 +369,7 @@ function SuaPresenca({
           <button
             type="button"
             onClick={() => setMudando(false)}
-            className="self-center text-sm font-medium text-default-500 hover:text-foreground area-de-toque rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+            className="self-center text-sm font-medium text-default-500 hover:text-foreground area-de-toque focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
           >
             Deixar como está
           </button>
@@ -405,7 +402,7 @@ function SuaPresenca({
   return (
     <section aria-label="Sua presença" className="flex items-center justify-between gap-3 border-t border-divider pt-4">
       {/* rounded-2xl, not a pill: "Você está em 2º na lista de espera" wraps on a narrow phone. */}
-      <p className={`flex min-w-0 items-center gap-2 rounded-2xl px-3 py-1.5 font-semibold ${tom}`}>
+      <p className={`flex min-w-0 items-center gap-2 px-3 py-1.5 font-semibold ${tom}`}>
         <span aria-hidden="true">{icone}</span>
         {texto}
       </p>
@@ -436,7 +433,7 @@ function QuemVai({
       <span className="w-6 shrink-0 text-right text-sm tabular-nums text-default-500">{numero}</span>
       <span className="min-w-0 truncate font-semibold text-foreground">{nome(jogadorId)}</span>
       {jogadorId === meuId && (
-        <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
+        <span className="shrink-0 border-2 border-tinta bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
           você
         </span>
       )}
@@ -453,9 +450,9 @@ function QuemVai({
           </span>{" "}
           vagas, {quantoFalta(lista)}
         </p>
-        <div className="h-2 overflow-hidden rounded-full bg-default-100" aria-hidden="true">
+        <div className="h-3 overflow-hidden border-2 border-tinta bg-content1" aria-hidden="true">
           <div
-            className="h-full rounded-full bg-primary transition-[width]"
+            className="h-full bg-primary transition-[width]"
             style={{ width: `${Math.min(100, (confirmados / Math.max(1, vagas)) * 100)}%` }}
           />
         </div>
@@ -466,7 +463,7 @@ function QuemVai({
         {confirmados === 0 ? (
           <p className="text-sm text-default-500">Ninguém confirmou ainda.</p>
         ) : (
-          <ol className="flex flex-col divide-y divide-divider rounded-2xl border border-divider bg-content1">
+          <ol className="flex flex-col divide-y divide-divider border-2 border-tinta bg-content1">
             {lista.confirmados.map((p, i) => linha(p.jogador_id, i + 1))}
           </ol>
         )}
@@ -475,7 +472,7 @@ function QuemVai({
       {lista.espera.length > 0 && (
         <section aria-label="Lista de espera" className="flex flex-col gap-2">
           <h2 className="text-label">Lista de espera</h2>
-          <ol className="flex flex-col divide-y divide-divider rounded-2xl border border-dashed border-divider">
+          <ol className="flex flex-col divide-y divide-divider border-2 border-dashed border-tinta">
             {lista.espera.map((p, i) => linha(p.jogador_id, i + 1))}
           </ol>
         </section>
@@ -499,7 +496,7 @@ function Recolhidos({ naoVao, semResposta }: { naoVao: string[]; semResposta: st
         <h2 className="text-label">{titulo}</h2>
         <ul className="flex flex-wrap gap-1.5">
           {nomes.map((n) => (
-            <li key={n} className="rounded-full bg-default-100 px-2.5 py-1 text-sm text-default-600">
+            <li key={n} className="border-2 border-tinta bg-content1 px-2.5 py-1 text-sm text-foreground">
               {n}
             </li>
           ))}
@@ -509,7 +506,7 @@ function Recolhidos({ naoVao, semResposta }: { naoVao: string[]; semResposta: st
   // No card: a line of grey text under the list, so it doesn't read as one more row of it.
   return (
     <details className="group -mt-2">
-      <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-sm py-2 text-sm font-medium text-default-600 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1 py-2 text-sm font-medium text-default-600 hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta [&::-webkit-details-marker]:hidden">
         {resumo}
         <ChevronRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-90" />
       </summary>

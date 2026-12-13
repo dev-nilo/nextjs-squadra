@@ -17,7 +17,7 @@ export function AbasNoTopo({ slug }: { slug: string }) {
           key={a.id}
           href={caminhoDaAba(slug, a.id)}
           aria-current={a.id === ativa ? "page" : undefined}
-          className={`-mb-px flex items-center border-b-2 px-4 text-sm font-medium transition-colors active:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
+          className={`-mb-px flex items-center border-b-2 px-4 text-sm font-medium transition-colors active:bg-default-100 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-tinta ${
             a.id === ativa
               ? "border-accent text-foreground"
               : "border-transparent text-default-500 hover:text-foreground"
@@ -51,7 +51,7 @@ export function BarraDeAbas({ slug }: { slug: string }) {
               <Link
                 href={caminhoDaAba(slug, a.id)}
                 aria-current={atual ? "page" : undefined}
-                className={`relative flex h-full flex-col items-center justify-center gap-1 text-xs font-medium transition-colors active:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
+                className={`relative flex h-full flex-col items-center justify-center gap-1 text-xs font-medium transition-colors active:bg-default-100 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-tinta ${
                   atual ? "text-foreground" : "text-default-500"
                 }`}
               >

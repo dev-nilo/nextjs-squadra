@@ -18,7 +18,7 @@ export function PasswordInput(props: Omit<ComponentProps<typeof Input>, "type" |
           aria-label={visivel ? "Esconder senha" : "Mostrar senha"}
           aria-pressed={visivel}
           // 36px to fit the field, its tap area 44px (the pseudo-element).
-          className="relative flex h-9 w-9 items-center justify-center rounded-lg text-default-400 transition-colors after:absolute after:-inset-1 after:content-[''] hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          className="relative flex h-9 w-9 items-center justify-center text-default-400 transition-colors after:absolute after:-inset-1 after:content-[''] hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
         >
           {visivel ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
         </button>
