@@ -219,7 +219,8 @@ export function PartidaView({
 
         {temTimes && (
           // Stays in view beside a long list, and scrolls on its own when the Times are taller than the screen.
-          <div className="flex flex-col gap-6 md:sticky md:top-[calc(5rem+env(safe-area-inset-top))] md:max-h-[calc(100dvh-6rem-env(safe-area-inset-top))] md:overflow-y-auto md:overscroll-contain">
+          // Its scroll box would clip the cards' hard shadows: 6px inside it on the right and at the foot.
+          <div className="flex flex-col gap-6 md:sticky md:top-[calc(5rem+env(safe-area-inset-top))] md:max-h-[calc(100dvh-6rem-env(safe-area-inset-top))] md:overflow-y-auto md:overscroll-contain md:pb-1.5 md:pr-1.5">
             <SorteioDaPartida
               slug={grupo.slug}
               partidaId={id}
