@@ -12,6 +12,7 @@ import { AbasNoTopo } from "./abas-do-fut";
 /**
  * One slim row on every fut page: the mark (home), the fut switcher, and on
  * wider screens the tabs. Clears the iPhone's status bar when installed.
+ * Opaque and ruled off by the stroke (2px), no blur: a flat band, like the tab bar.
  */
 export function CabecalhoDoFut({
   grupo,
@@ -25,7 +26,7 @@ export function CabecalhoDoFut({
   const trocar = useCallback((slug: string) => router.push(caminhoNoOutroFut(pathname, slug)), [router, pathname]);
 
   return (
-    <header className="sticky top-0 z-40 select-none border-b border-divider bg-content1/95 pt-[env(safe-area-inset-top)] backdrop-blur-xs [-webkit-touch-callout:none]">
+    <header className="sticky top-0 z-40 select-none border-b-2 border-tinta bg-content1 pt-[env(safe-area-inset-top)] [-webkit-touch-callout:none]">
       <div className="margem-lateral mx-auto flex h-14 max-w-5xl items-center gap-2 sm:gap-3 baixa:h-12">
         <Link
           href={`/g/${encodeURIComponent(grupo.slug)}`}
@@ -34,7 +35,7 @@ export function CabecalhoDoFut({
         >
           <BrandLockup compactOnMobile />
         </Link>
-        <span aria-hidden="true" className="h-6 w-px shrink-0 bg-divider" />
+        <span aria-hidden="true" className="h-6 w-0.5 shrink-0 bg-tinta" />
         <div className="min-w-0 max-w-[65vw] sm:max-w-xs">
           <GrupoSwitcher grupo={grupo} participacoes={participacoes} onTrocar={trocar} />
         </div>

@@ -41,7 +41,12 @@ export function GrupoSwitcher({
           </option>
         ))}
       </select>
-      <ChevronDown size={14} aria-hidden="true" className="pointer-events-none absolute right-1.5 text-default-500" />
+      <ChevronDown
+        size={14}
+        strokeWidth={2.5}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1.5 text-foreground"
+      />
     </label>
   );
 }
