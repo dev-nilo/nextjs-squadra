@@ -26,7 +26,7 @@ export function ZonaDePerigo({ grupo }: { grupo: Participacao }) {
       <h2 className="text-label">O fut</h2>
 
       <form
-        className="flex flex-col gap-2 rounded-2xl border border-divider bg-content1 p-4"
+        className="flex flex-col gap-2 border-2 border-tinta bg-content1 p-4"
         onSubmit={(e) => {
           e.preventDefault();
           if (!mudou) return;

@@ -18,29 +18,49 @@ interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>
   startContent?: React.ReactNode;
 }
 
-// `active:` is the pressed state a phone shows (hover only exists with a mouse).
+// SPIKE #183, neobrutalism. `solid` is a flat fill in the stroke with a hard shadow;
+// `flat` is the surface in the stroke with a small one; `light` has neither.
+// Pressed (`active:`, what a phone shows) it sinks into its shadow; with a mouse it
+// lifts 2px on hover. With reduced motion only the shadow changes.
 const COLOR_STYLES: Record<ButtonColor, Record<ButtonVariant, string>> = {
   primary: {
-    solid: "bg-primary text-primary-foreground hover:bg-primary-600 active:bg-primary-700",
-    flat: "bg-primary/10 text-primary hover:bg-primary/20 active:bg-primary/25",
+    solid: "bg-primary text-primary-foreground",
+    flat: "bg-content1 text-primary",
     light: "bg-transparent text-primary hover:bg-primary/10 active:bg-primary/15",
   },
   secondary: {
-    solid: "bg-secondary text-secondary-foreground hover:opacity-90 active:opacity-80",
-    flat: "bg-secondary/10 text-secondary hover:bg-secondary/20 active:bg-secondary/25",
+    solid: "bg-secondary text-secondary-foreground",
+    flat: "bg-content1 text-secondary",
     light: "bg-transparent text-secondary hover:bg-secondary/10 active:bg-secondary/15",
   },
   danger: {
-    solid: "bg-danger text-danger-foreground hover:opacity-90 active:opacity-80",
-    flat: "bg-danger/10 text-danger hover:bg-danger/20 active:bg-danger/25",
+    solid: "bg-danger text-danger-foreground",
+    flat: "bg-content1 text-danger",
     light: "bg-transparent text-danger hover:bg-danger/10 active:bg-danger/15",
   },
   default: {
-    solid: "bg-default text-default-foreground hover:opacity-90 active:opacity-80",
-    flat: "bg-default-100 text-foreground hover:bg-default-200 active:bg-default-300",
+    solid: "bg-content1 text-foreground",
+    flat: "bg-content1 text-foreground",
     light: "bg-transparent text-foreground hover:bg-default-100 active:bg-default-200",
   },
 };
+
+// The stroke, the shadow and how it moves, by weight: `solid` md/lg carries the 4px shadow,
+// `solid` sm and every `flat` the 2px one. Each sinks by its own shadow's depth.
+const PESO = {
+  grande:
+    "border-2 border-tinta shadow-duro active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 " +
+    "mouse:hover:shadow-duro-lg motion-safe:mouse:hover:-translate-x-0.5 motion-safe:mouse:hover:-translate-y-0.5",
+  pequeno:
+    "border-2 border-tinta shadow-duro-sm active:shadow-none motion-safe:active:translate-x-0.5 motion-safe:active:translate-y-0.5 " +
+    "mouse:hover:shadow-duro motion-safe:mouse:hover:-translate-x-0.5 motion-safe:mouse:hover:-translate-y-0.5",
+  nenhum: "",
+};
+
+function peso(variant: ButtonVariant, size: ButtonSize): keyof typeof PESO {
+  if (variant === "light") return "nenhum";
+  return variant === "solid" && size !== "sm" ? "grande" : "pequeno";
+}
 
 // A small button keeps its look, but its tap area reaches 44px (the pseudo-element).
 // Heights are minimums: a long label ("Passar o fut pra …") wraps inside the button
@@ -67,7 +87,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     isLoading = false,
     isDisabled = false,
     isIconOnly = false,
-    radius,
+    radius: _radius, // SPIKE #183: radius 0 everywhere, round only for avatars
     startContent,
     className = "",
     children,
@@ -84,9 +104,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       disabled={isDisabled || disabled || isLoading}
-      className={`relative inline-flex shrink-0 items-center justify-center text-center font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+      className={`relative inline-flex shrink-0 items-center justify-center text-center font-semibold transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta ${
         isIconOnly ? ICON_ONLY_SIZE[size] : SIZE_STYLES[size]
-      } ${radius === "full" ? "rounded-full" : "rounded-xl"} ${COLOR_STYLES[color][variant]} ${className}`}
+      } ${PESO[peso(variant, size)]} ${COLOR_STYLES[color][variant]} ${className}`}
       {...props}
     >
       {isIconOnly ? (

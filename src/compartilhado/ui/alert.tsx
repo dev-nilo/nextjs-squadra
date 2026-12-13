@@ -32,7 +32,7 @@ export function Alert({
     <div
       id={id}
       role={tone === "danger" ? "alert" : "status"}
-      className={`rounded-lg px-3 py-2 text-sm font-medium ${TONS[tone]} ${className}`}
+      className={`border-2 border-current px-3 py-2 text-sm font-medium ${TONS[tone]} ${className}`}
     >
       {children}
     </div>

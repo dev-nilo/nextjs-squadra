@@ -78,6 +78,30 @@
   --color-warning: rgb(var(--warning));
   --color-warning-600: rgb(var(--warning-600));
   --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-tinta: rgb(var(--tinta));
+
+  /*
+   * SPIKE neobrutalismo (#183): one stroke colour (tinta: navy by day, cream at night), hard
+   * shadows with no blur in it, and radius 0. The old soft shadows and every rounded-* below
+   * rounded-full are remapped here, so the whole app takes the layer at once.
+   */
+  --shadow-duro-sm: 2px 2px 0 0 rgb(var(--tinta));
+  --shadow-duro: 4px 4px 0 0 rgb(var(--tinta));
+  --shadow-duro-lg: 6px 6px 0 0 rgb(var(--tinta));
+  --shadow-2xl: 4px 4px 0 0 rgb(var(--tinta));
+  --shadow-xl: 4px 4px 0 0 rgb(var(--tinta));
+  --shadow-lg: 2px 2px 0 0 rgb(var(--tinta));
+  --shadow-md: 2px 2px 0 0 rgb(var(--tinta));
+  --shadow-sm: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
 }
 
 /* A mouse or trackpad, not a finger: `mouse:text-sm`. Never decide that by width. */
@@ -116,7 +140,8 @@
 :root {
   --background: 242 244 247;
   --foreground: 18 27 48;
-  --divider: 221 226 234;
+  --tinta: 20 33 61;
+  --divider: 20 33 61;
   --focus: 20 33 61;
   --overlay: 5 8 18;
 
@@ -200,7 +225,8 @@
 .dark {
   --background: 20 33 61;
   --foreground: 242 244 247;
-  --divider: 40 56 92;
+  --tinta: 244 237 224;
+  --divider: 244 237 224;
   --focus: 244 237 224;
   --overlay: 5 8 18;
 
@@ -279,8 +305,9 @@
 html [data-sonner-toaster][data-sonner-theme] {
   --normal-bg: rgb(var(--content1));
   --normal-bg-hover: rgb(var(--content2));
-  --normal-border: rgb(var(--divider));
-  --normal-border-hover: rgb(var(--default-300));
+  --normal-border: rgb(var(--tinta));
+  --normal-border-hover: rgb(var(--tinta));
+  --border-radius: 0;
   --normal-text: rgb(var(--foreground));
 
   --success-bg: color-mix(in srgb, rgb(var(--success)) 12%, rgb(var(--content1)));
@@ -302,8 +329,11 @@ html [data-sonner-toaster][data-sonner-theme] {
 
 @layer components {
   /* Type scale (Bringhurst): 12 · 14 · 16 · 18 · 24 · 36 · 48. See DESIGN.md. */
+  /* SPIKE #183: titles in the numerals' cut, the loud face of the layer. */
   .text-title {
-    @apply text-2xl font-bold tracking-tight text-foreground;
+    @apply text-2xl tracking-tight text-foreground;
+    font-variation-settings: "wdth" 75;
+    font-weight: 800;
   }
   .text-section {
     @apply text-lg font-semibold text-foreground;
@@ -394,6 +424,12 @@ html [data-sonner-toaster][data-sonner-theme] {
       overscroll-behavior-y: none;
     }
   }
+}
+
+/* SPIKE #183: sonner's toasts in the layer. */
+html [data-sonner-toaster] [data-sonner-toast] {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 0 rgb(var(--tinta));
 }
 
 /* A phone's sheet coming up from the bottom (Modal, below sm). */

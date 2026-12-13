@@ -21,7 +21,7 @@ export function MenuContent({ className = "", children, ...props }: ComponentPro
         align="end"
         sideOffset={6}
         collisionPadding={8}
-        className={`z-50 min-w-52 max-w-[calc(100vw-1rem)] rounded-xl border border-divider bg-content1 p-1 text-foreground shadow-2xl ${className}`}
+        className={`z-50 min-w-52 max-w-[calc(100vw-1rem)] border-2 border-tinta bg-content1 p-1 text-foreground shadow-duro-lg ${className}`}
         {...props}
         // Radix names the menu after its button ("Mais ações"); a name of its own
         // ("Gerenciar partida") has to win, and aria-labelledby beats aria-label.
@@ -47,7 +47,7 @@ export function MenuItem({
 }) {
   return (
     <DropdownMenu.Item
-      className={`flex w-full cursor-pointer select-none items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${perigo ? "text-danger data-highlighted:bg-danger/10" : "data-highlighted:bg-default-100"} ${className}`}
+      className={`flex w-full cursor-pointer select-none items-center gap-2 px-3 py-2.5 text-left text-sm font-medium outline-none ${perigo ? "text-danger data-highlighted:bg-danger data-highlighted:text-danger-foreground" : "data-highlighted:bg-primary data-highlighted:text-primary-foreground"} ${className}`}
       {...props}
     >
       {icone && <span aria-hidden="true">{icone}</span>}

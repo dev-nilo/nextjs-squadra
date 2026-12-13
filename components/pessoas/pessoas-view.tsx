@@ -33,7 +33,7 @@ export function PessoasView({ grupo, pessoas, userId }: { grupo: Participacao; p
         <h2 className="text-label">
           {titulo} <span className="tabular-nums">{quem.length}</span>
         </h2>
-        <ul className="flex flex-col divide-y divide-divider rounded-2xl border border-divider bg-content1">
+        <ul className="flex flex-col divide-y divide-divider border-2 border-tinta bg-content1">
           {quem.map((pessoa) => (
             <LinhaDaPessoa
               key={pessoa.user_id}
