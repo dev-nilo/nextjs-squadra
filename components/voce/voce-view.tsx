@@ -84,7 +84,7 @@ export function VoceView({
             </Button>
           </div>
         ) : (
-          <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4">
+          <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4 shadow-duro">
             <p className="text-sm text-default-600">
               Você ainda não disse qual jogador é você nesse fut. É assim que o fut sabe quem confirmou presença.
             </p>
@@ -146,7 +146,7 @@ function InstalarApp() {
   return (
     <section aria-label="App" className="flex flex-col gap-3">
       <h2 className="text-label">App</h2>
-      <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4">
+      <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4 shadow-duro">
         <p className="text-sm text-default-600">
           Deixe o Squadra na tela inicial: abre direto na próxima partida e mostra a lista mesmo sem sinal na quadra.
         </p>

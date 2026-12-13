@@ -98,14 +98,14 @@ export function FolhaDaPessoa({
                   role="radio"
                   aria-checked={atual}
                   onClick={() => tornar(papel)}
-                  className={`flex items-start gap-3 border p-3 text-left transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta disabled:opacity-60 ${
-                    atual ? "border-primary bg-primary/5" : "border-divider hover:bg-default-100"
+                  className={`flex items-start gap-3 border-2 border-tinta p-3 text-left transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta disabled:opacity-60 ${
+                    atual ? "bg-primary/10 shadow-duro-sm" : "bg-content1 hover:bg-default-100"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                      atual ? "border-primary bg-primary text-primary-foreground" : "border-default-300"
+                      atual ? "border-tinta bg-primary text-primary-foreground" : "border-tinta"
                     }`}
                   >
                     {atual && <Check size={12} strokeWidth={3} />}

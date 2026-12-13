@@ -59,7 +59,7 @@ export function ZonaDePerigo({ grupo }: { grupo: Participacao }) {
         <p className="text-xs text-default-500">O endereço do fut e os links de convite continuam os mesmos.</p>
       </form>
 
-      <div className="flex flex-col items-start gap-3 border border-danger/40 p-4">
+      <div className="flex flex-col items-start gap-3 border-2 border-danger p-4">
         <div className="flex flex-col gap-1">
           <p className="font-semibold text-foreground">Excluir o fut</p>
           <p className="text-sm text-default-500">
