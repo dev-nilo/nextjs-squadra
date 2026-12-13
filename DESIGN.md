@@ -36,6 +36,7 @@ The mark is **Meio-campo**: the pitch's center circle seen from above, split by 
   - The flag, small, next to the position (every nationality, Brazil's too).
   - From OVR 85 (`OVR_BRILHANTE`) it's a **brilhante**: the OVR, the rule and a double frame printed in gold ink (`paper-ouro`). Flat, never animated.
   - "você" is a Colete pill after the name; selected is a Colete ring plus a check.
+  - **Outside, the layer**: a 2px `tinta` stroke past the white die-cut edge and the 4px hard shadow, both drawn as one `box-shadow` that follows the die-cut radius (cream at night, like every stroke). It reads as a sticker stuck in the album. Its ⋯ sits on the paper, so it takes the card's ink (navy and white in both themes), with no shadow; the focus outline clears the stroke (`outline-offset-5`).
   - Every size is in `cqw` (the card is its own inline-size container), so the same card works in the 2-column album, opened, and in Você. No hover scale.
   - **A small card** (under 160px wide: the 2-column album on a 280–340px phone) shows only its face: OVR, flag and position, name. Its attribute table would print at 7px. Like a photo card, it turns on a tap (or hover with a mouse). The back shows the attributes in larger type, anchored to the bottom so they clear the ⋯. CSS (`@container(max-width:160px)`) hides the table on the first paint, and a `ResizeObserver` makes the card a button that turns.
 - Every token has a light value under `:root` and a dark value under `.dark`. Only use tokens, so both themes stay correct for free.

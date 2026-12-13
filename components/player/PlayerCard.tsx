@@ -183,7 +183,7 @@ export const PlayerCard = ({
         aria-label={vira ? `${label}. Toque para ver as notas` : label}
         onClick={tocar}
         onKeyDown={tocar ? handleKeyDown : undefined}
-        className={`relative h-full rounded-[6cqw] bg-paper-borda p-[2.5cqw] shadow-[0_1px_2px_rgb(0_0_0/0.14),0_6px_16px_-6px_rgb(0_0_0/0.3)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta ${
+        className={`relative h-full rounded-[6cqw] bg-paper-borda p-[2.5cqw] shadow-[0_0_0_2px_rgb(var(--tinta)),4px_4px_0_2px_rgb(var(--tinta))] focus-visible:outline-3 focus-visible:outline-offset-5 focus-visible:outline-tinta ${
           isSelected ? "ring-[1.2cqw] ring-accent" : ""
         } ${tocar ? "cursor-pointer" : ""}`}
       >
@@ -272,7 +272,7 @@ export const PlayerCard = ({
             nome={`Ações da carta de ${player.name}`}
             rotulo={`Ações da carta de ${player.name}`}
             acoes={acoes}
-            classeDoBotao="bg-paper-borda text-paper-foreground"
+            classeDoBotao="border-paper-foreground! bg-paper-borda! text-paper-foreground! shadow-none!"
           />
         </div>
       )}
