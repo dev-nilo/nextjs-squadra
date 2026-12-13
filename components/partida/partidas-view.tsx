@@ -119,7 +119,7 @@ function ItemDaPartida({
     <li aria-label={`Partida de ${formatarInicio(partida.inicio)}`} className="flex flex-col gap-2">
       <Link
         href={`/g/${slug}/partidas/${partida.id}`}
-        className="flex items-center justify-between gap-3 border-2 border-tinta bg-content1 p-4 transition-colors hover:border-primary/50"
+        className="flex items-center justify-between gap-3 border-2 border-tinta bg-content1 p-4 shadow-duro transition-all duration-100 active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 mouse:hover:shadow-duro-lg motion-safe:mouse:hover:-translate-x-0.5 motion-safe:mouse:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
       >
         <span className="flex min-w-0 flex-col gap-1">
           {/* Cancelled: the date struck through and the "Cancelada" pill, no fading, so every line keeps AA contrast. */}
