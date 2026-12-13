@@ -182,7 +182,7 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
                     onDragLeave={handleDragLeave}
                     onDrop={() => handleDrop(idx)}
                     className={`
-                                        border-2 border-tinta bg-content1 overflow-hidden
+                                        border-2 border-tinta bg-content1 overflow-hidden shadow-duro
                                         transition-shadow
                                         ${dragOverTeam === idx ? `ring-2 ${presentation.ring} ring-offset-2 ring-offset-background` : ""}
                                     `}

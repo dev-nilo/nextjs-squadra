@@ -151,7 +151,10 @@ export function PartidaView({
         }
       >
         <div className="flex flex-col gap-6">
-          <section aria-label="Partida" className="flex flex-col gap-4 border-2 border-tinta bg-content1 p-4 sm:p-5">
+          <section
+            aria-label="Partida"
+            className="flex flex-col gap-4 border-2 border-tinta bg-content1 p-4 shadow-duro sm:p-5"
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
                 {/* A kicker over the date, not a section: small and grey. */}
@@ -318,8 +321,11 @@ function SuaPresenca({
   if (!meu) {
     if (!aberta) return null;
     return (
-      <section aria-label="Sua presença" className="flex flex-col gap-3 border-t border-divider pt-4">
-        <p className="font-semibold text-foreground">Escolha seu jogador para responder.</p>
+      <section
+        aria-label="Sua presença"
+        className="-mx-4 -mb-4 flex flex-col gap-3 border-t-2 border-tinta bg-accent p-4 text-accent-foreground sm:-mx-5 sm:-mb-5 sm:p-5"
+      >
+        <p className="font-semibold">Escolha seu jogador para responder.</p>
         <Link
           href={escolherHref}
           className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-tinta bg-primary px-4 py-2 text-center text-base font-semibold text-primary-foreground shadow-duro transition-all duration-100 active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 mouse:hover:shadow-duro-lg motion-safe:mouse:hover:-translate-x-0.5 motion-safe:mouse:hover:-translate-y-0.5 sm:px-6 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
@@ -339,10 +345,13 @@ function SuaPresenca({
       setMudando(false);
     };
     return (
-      <section aria-label="Sua presença" className="flex flex-col gap-3 border-t border-divider pt-4">
-        <p className="text-section">Você vai?</p>
+      <section
+        aria-label="Sua presença"
+        className="-mx-4 -mb-4 flex flex-col gap-3 border-t-2 border-tinta bg-accent p-4 text-accent-foreground sm:-mx-5 sm:-mb-5 sm:p-5"
+      >
+        <p className="text-title text-accent-foreground">Você vai?</p>
         {oQueVouFaz(lista) === "entra-na-espera" && minha?.situacao !== "confirmado" && (
-          <p className="-mt-2 text-sm text-default-500">Lotou. Quem disser vou entra na lista de espera.</p>
+          <p className="-mt-2 text-sm font-medium">Lotou. Quem disser vou entra na lista de espera.</p>
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button
@@ -369,7 +378,7 @@ function SuaPresenca({
           <button
             type="button"
             onClick={() => setMudando(false)}
-            className="self-center text-sm font-medium text-default-500 hover:text-foreground area-de-toque focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
+            className="area-de-toque self-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
           >
             Deixar como está
           </button>
@@ -390,19 +399,19 @@ function SuaPresenca({
 
   const { icone, texto, tom } =
     minha.situacao === "confirmado"
-      ? { icone: <Check size={18} />, texto: "Você vai", tom: "bg-primary/10 text-primary" }
+      ? { icone: <Check size={18} />, texto: "Você vai", tom: "bg-accent text-accent-foreground" }
       : minha.situacao === "espera"
         ? {
             icone: <Clock size={18} />,
             texto: `Você está em ${minha.posicao}º na lista de espera`,
-            tom: "bg-warning/15 text-warning-600",
+            tom: "bg-warning text-warning-foreground",
           }
-        : { icone: <X size={18} />, texto: "Você não vai", tom: "bg-default-100 text-default-600" };
+        : { icone: <X size={18} />, texto: "Você não vai", tom: "bg-content1 text-foreground" };
 
   return (
     <section aria-label="Sua presença" className="flex items-center justify-between gap-3 border-t border-divider pt-4">
       {/* rounded-2xl, not a pill: "Você está em 2º na lista de espera" wraps on a narrow phone. */}
-      <p className={`flex min-w-0 items-center gap-2 px-3 py-1.5 font-semibold ${tom}`}>
+      <p className={`flex min-w-0 items-center gap-2 border-2 border-tinta px-3 py-1.5 font-semibold ${tom}`}>
         <span aria-hidden="true">{icone}</span>
         {texto}
       </p>

@@ -84,8 +84,9 @@ export function SorteioDaPartida({
       </div>
 
       {preparando && (
-        // The organiser's tools, in a tinted panel of their own: they read as controls, not as one more Time.
-        <div className="flex flex-col gap-2 bg-default-100 p-3">
+        // The organiser's tools, in a flat Gramado block of their own: they read as the Sorteio's
+        // controls, not as one more Time. Sortear is a surface button on it, so it stands out.
+        <div className="flex flex-col gap-2 border-2 border-tinta bg-secondary p-3 text-secondary-foreground shadow-duro">
           {/* On the narrowest phones Sortear drops under the select, full width. */}
           <div className="flex flex-wrap gap-2">
             {/* Under the "Times" heading, the select's own "2 times" says it: no second label on screen. */}
@@ -102,7 +103,7 @@ export function SorteioDaPartida({
               ))}
             </Select>
             <Button
-              color="secondary"
+              color="default"
               startContent={<Shuffle size={16} />}
               isLoading={pendente}
               isDisabled={!cabeNoSorteio(confirmados.length, Number(numTimes))}
@@ -116,7 +117,7 @@ export function SorteioDaPartida({
             </Button>
           </div>
           {!sorteio && !cabeNoSorteio(confirmados.length, MIN_TIMES) && (
-            <p className="text-sm text-default-600">
+            <p className="text-sm font-medium">
               O sorteio precisa de pelo menos {minimoDeConfirmados(MIN_TIMES)} confirmados.
             </p>
           )}
@@ -133,12 +134,17 @@ export function SorteioDaPartida({
         <div className="[container-type:inline-size]">
           <ol className="grid gap-3 [@container(min-width:30rem)]:grid-cols-2">
             {times.map((time, indice) => (
-              <li key={time.name} className="flex flex-col gap-2 border-2 border-tinta bg-content1 p-4">
+              <li
+                key={time.name}
+                className="flex flex-col gap-2 border-2 border-tinta bg-content1 p-4 pt-0 shadow-duro"
+              >
+                {/* The kit's colour as a flat band across the top, ruled off by the stroke. */}
+                <span
+                  aria-hidden="true"
+                  className={`-mx-4 mb-1 h-3 border-b-2 border-tinta ${getTeamPresentation(indice).crest}`}
+                />
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 font-bold text-foreground">
-                    <span aria-hidden="true" className={`h-3 w-3 rounded-full ${getTeamPresentation(indice).crest}`} />
-                    {time.name}
-                  </span>
+                  <span className="font-bold text-foreground">{time.name}</span>
                   <span className="text-xs font-semibold tabular-nums text-default-500">OVR médio {time.avg}</span>
                 </div>
                 <ul className="flex flex-col gap-1" aria-label={`Jogadores do ${time.name}`}>
