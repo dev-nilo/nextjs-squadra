@@ -33,7 +33,7 @@ export function PessoasView({ grupo, pessoas, userId }: { grupo: Participacao; p
         <h2 className="text-label">
           {titulo} <span className="tabular-nums">{quem.length}</span>
         </h2>
-        <ul className="flex flex-col divide-y divide-divider rounded-2xl border border-divider bg-content1">
+        <ul className="flex flex-col divide-y divide-divider border-2 border-tinta bg-content1">
           {quem.map((pessoa) => (
             <LinhaDaPessoa
               key={pessoa.user_id}
@@ -56,7 +56,7 @@ export function PessoasView({ grupo, pessoas, userId }: { grupo: Participacao; p
       <div className="flex flex-col gap-3">
         <Link
           href={caminhoDaAba(grupo.slug, "voce")}
-          className="flex w-fit items-center gap-1 text-sm font-medium text-default-500 hover:text-foreground area-de-toque rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex w-fit items-center gap-1 text-sm font-medium text-default-500 hover:text-foreground area-de-toque focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
         >
           <ArrowLeft size={16} aria-hidden="true" /> Você
         </Link>
@@ -113,7 +113,7 @@ function LinhaDaPessoa({
             {pessoa.jogador_nome ?? (mostraEmail ? pessoa.email : "Sem jogador")}
           </span>
           {eVoce && (
-            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
+            <span className="shrink-0 border-2 border-tinta bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
               você
             </span>
           )}
@@ -121,7 +121,7 @@ function LinhaDaPessoa({
         {detalhe && <span className="truncate text-xs text-default-500">{detalhe}</span>}
       </span>
       {pessoa.papel !== "membro" && (
-        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+        <span className="shrink-0 border-2 border-tinta bg-content1 px-2.5 py-0.5 text-xs font-semibold text-foreground">
           {O_QUE_O_PAPEL_FAZ[pessoa.papel].nome}
         </span>
       )}
@@ -136,7 +136,7 @@ function LinhaDaPessoa({
           type="button"
           onClick={onAbrir}
           aria-label={`${nome}, ${O_QUE_O_PAPEL_FAZ[pessoa.papel].nome.toLowerCase()}`}
-          className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-default-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-default-50 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-tinta"
         >
           {conteudo}
         </button>

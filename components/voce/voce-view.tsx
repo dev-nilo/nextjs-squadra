@@ -84,7 +84,7 @@ export function VoceView({
             </Button>
           </div>
         ) : (
-          <div className="flex flex-col items-start gap-3 rounded-2xl border border-divider bg-content1 p-4">
+          <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4">
             <p className="text-sm text-default-600">
               Você ainda não disse qual jogador é você nesse fut. É assim que o fut sabe quem confirmou presença.
             </p>
@@ -146,7 +146,7 @@ function InstalarApp() {
   return (
     <section aria-label="App" className="flex flex-col gap-3">
       <h2 className="text-label">App</h2>
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-divider bg-content1 p-4">
+      <div className="flex flex-col items-start gap-3 border-2 border-tinta bg-content1 p-4">
         <p className="text-sm text-default-600">
           Deixe o Squadra na tela inicial: abre direto na próxima partida e mostra a lista mesmo sem sinal na quadra.
         </p>
@@ -200,7 +200,7 @@ function EsteFut({ grupo, pessoas, semConexao }: { grupo: Participacao; pessoas:
   return (
     <section aria-label="Este fut" className="flex flex-col gap-3">
       <h2 className="text-label">Este fut</h2>
-      <div className="flex flex-col divide-y divide-divider rounded-2xl border border-divider bg-content1">
+      <div className="flex flex-col divide-y divide-divider border-2 border-tinta bg-content1">
         <div className="flex flex-col gap-1 p-4">
           <p className="font-semibold text-foreground">
             Você é {grupo.papel} do {grupo.nome}
@@ -209,7 +209,7 @@ function EsteFut({ grupo, pessoas, semConexao }: { grupo: Participacao; pessoas:
         </div>
         <Link
           href={caminhoDasPessoas(grupo.slug)}
-          className="flex items-center gap-3 px-4 py-3 text-foreground transition-colors hover:bg-default-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          className="flex items-center gap-3 px-4 py-3 text-foreground transition-colors hover:bg-default-50 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-tinta"
         >
           <Users size={18} aria-hidden="true" className="text-default-500" />
           <span className="flex-1 font-medium">Pessoas</span>

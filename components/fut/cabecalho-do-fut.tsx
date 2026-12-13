@@ -30,7 +30,7 @@ export function CabecalhoDoFut({
         <Link
           href={`/g/${encodeURIComponent(grupo.slug)}`}
           aria-label="Squadra, próxima partida"
-          className="shrink-0 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+          className="shrink-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
         >
           <BrandLockup compactOnMobile />
         </Link>

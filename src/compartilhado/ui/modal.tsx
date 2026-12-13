@@ -7,8 +7,8 @@ import { Dialog } from "radix-ui";
 // Below sm it's a sheet: full width at the bottom, rounded on top, clear of the home
 // indicator, sliding up as it opens (the motion answers the tap; none with reduced motion).
 const CAIXA =
-  "flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-2xl bg-content1 shadow-2xl outline-none " +
-  "max-sm:w-full max-sm:max-w-none max-sm:max-h-[calc(100dvh-2rem)] max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)] " +
+  "flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] flex-col overflow-hidden border-2 border-tinta bg-content1 shadow-duro-lg outline-none " +
+  "max-sm:w-full max-sm:max-w-none max-sm:max-h-[calc(100dvh-2rem)] max-sm:border-x-0 max-sm:border-b-0 max-sm:shadow-none max-sm:pb-[env(safe-area-inset-bottom)] " +
   "max-sm:motion-safe:animate-[subir_220ms_cubic-bezier(0.2,0.8,0.2,1)]";
 
 /**
@@ -56,7 +56,7 @@ export function Modal({
     <Dialog.Root open={isOpen} onOpenChange={(aberto) => !aberto && onClose()}>
       <Dialog.Portal>
         {/* The backdrop holds the box, so a tap on it is a tap outside. */}
-        <Dialog.Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/50 backdrop-blur-xs max-sm:items-end">
+        <Dialog.Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/60 max-sm:items-end">
           <Dialog.Content
             asChild={!!onSubmit}
             className={onSubmit ? undefined : caixa}
@@ -99,7 +99,7 @@ function quemAbriu(): HTMLElement | null {
 }
 
 export const ModalHeader = ({ className = "", children }: { className?: string; children: ReactNode }) => (
-  <div className={`shrink-0 border-b border-divider px-4 py-4 sm:px-6 ${className}`}>{children}</div>
+  <div className={`shrink-0 border-b-2 border-tinta px-4 py-4 sm:px-6 ${className}`}>{children}</div>
 );
 
 /** The modal's heading, and its accessible name. */
@@ -124,7 +124,7 @@ export const ModalBody = ({
 
 export const ModalFooter = ({ className = "", children }: { className?: string; children: ReactNode }) => (
   <div
-    className={`flex shrink-0 flex-col-reverse gap-2 border-t border-divider px-4 py-4 sm:flex-row sm:px-6 ${className}`}
+    className={`flex shrink-0 flex-col-reverse gap-3 border-t-2 border-tinta px-4 py-4 sm:flex-row sm:px-6 ${className}`}
   >
     {children}
   </div>

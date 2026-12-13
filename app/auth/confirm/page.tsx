@@ -62,7 +62,6 @@ function ConfirmContent() {
         <Button
           color="primary"
           size="lg"
-          radius="full"
           className="w-full"
           isDisabled={!canConfirm || loading}
           isLoading={loading}
@@ -71,7 +70,7 @@ function ConfirmContent() {
           {recuperacao ? "Continuar" : "Confirmar minha conta"}
         </Button>
 
-        <Button variant="flat" size="lg" radius="full" className="w-full" onClick={() => router.push("/auth")}>
+        <Button variant="flat" size="lg" className="w-full" onClick={() => router.push("/auth")}>
           Entrar
         </Button>
       </div>

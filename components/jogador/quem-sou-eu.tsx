@@ -76,10 +76,7 @@ export function EscolherJogador({
         ) : (
           <ul className="flex flex-col gap-1" aria-label="Jogadores sem conta">
             {livres.map((p) => (
-              <li
-                key={p.id}
-                className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 hover:bg-default-100"
-              >
+              <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 hover:bg-default-100">
                 <span className="min-w-0">
                   <span className="block truncate font-semibold text-foreground">{p.name}</span>
                   <span className="text-xs text-default-500">

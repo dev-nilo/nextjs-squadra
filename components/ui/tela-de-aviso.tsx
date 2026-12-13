@@ -41,14 +41,14 @@ export function TelaDeAviso({
         </div>
         <div className="flex flex-col items-center gap-3">
           {tentarDeNovo && (
-            <Button color="primary" size="lg" radius="full" onClick={tentarDeNovo}>
+            <Button color="primary" size="lg" onClick={tentarDeNovo}>
               Tentar de novo
             </Button>
           )}
           <Link
             href="/"
             onClick={aoIrProInicio}
-            className="area-de-toque rounded-sm font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
+            className="area-de-toque font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta"
           >
             {inicio}
           </Link>

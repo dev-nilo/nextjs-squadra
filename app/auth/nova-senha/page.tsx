@@ -88,7 +88,7 @@ export default function NovaSenhaPage() {
             size="lg"
             autoComplete="new-password"
           />
-          <Button type="submit" color="primary" size="lg" radius="full" className="mt-2 w-full" isLoading={salvando}>
+          <Button type="submit" color="primary" size="lg" className="mt-2 w-full" isLoading={salvando}>
             {salvando ? "Salvando…" : "Salvar senha nova"}
           </Button>
         </form>
@@ -98,7 +98,7 @@ export default function NovaSenhaPage() {
             Essa página abre pelo link de recuperação. Peça um em Esqueci minha senha e abra o mais recente. Sabendo a
             senha atual, troque em Você.
           </Alert>
-          <Button variant="flat" size="lg" radius="full" className="w-full" onClick={() => router.push("/auth")}>
+          <Button variant="flat" size="lg" className="w-full" onClick={() => router.push("/auth")}>
             Entrar
           </Button>
         </div>

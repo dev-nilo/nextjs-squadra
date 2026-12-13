@@ -144,7 +144,7 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
 
       <ModalBody padded={false} className="bg-content1">
         <div className="p-4 sm:p-6 overflow-x-hidden">
-          <div ref={exportRef} className="bg-background rounded-xl p-3 sm:p-5 flex flex-col gap-4">
+          <div ref={exportRef} className="bg-background p-3 sm:p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-divider" data-export-title>
               <div className="flex items-center gap-3 min-w-0">
                 <Logo className="h-10 w-10 sm:h-12 sm:w-12" />
@@ -182,7 +182,7 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
                     onDragLeave={handleDragLeave}
                     onDrop={() => handleDrop(idx)}
                     className={`
-                                        rounded-xl border border-divider bg-content1 overflow-hidden
+                                        border-2 border-tinta bg-content1 overflow-hidden
                                         transition-shadow
                                         ${dragOverTeam === idx ? `ring-2 ${presentation.ring} ring-offset-2 ring-offset-background` : ""}
                                     `}
@@ -190,7 +190,7 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
                     <header className="flex items-center gap-3 px-3 py-3 border-b border-divider">
                       <span
                         aria-hidden="true"
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg font-bold text-background ${presentation.crest}`}
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center border-2 border-tinta text-lg font-bold text-background ${presentation.crest}`}
                       >
                         {numero}
                       </span>
@@ -232,7 +232,7 @@ export const DrawTeamsModal = ({ isOpen, onClose, generatedTeams, onMover, onRed
                               <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                                 {player.name}
                               </span>
-                              <span className="shrink-0 rounded-full bg-default-100 px-2 py-0.5 text-xs font-medium text-default-600">
+                              <span className="shrink-0 border-2 border-tinta bg-content1 px-2 py-0.5 text-xs font-semibold text-foreground">
                                 {player.position}
                               </span>
                               <span

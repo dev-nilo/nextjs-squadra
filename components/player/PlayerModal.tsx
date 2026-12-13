@@ -160,8 +160,8 @@ export const PlayerModal = ({ isOpen, onClose, onSave, initialData }: PlayerModa
                 className="hidden"
               />
               {image && (
-                <div className="mt-2 p-3 sm:p-4 bg-default-100 rounded-lg flex justify-center">
-                  <img src={image} alt="Prévia" className="max-h-32 sm:max-h-40 object-cover rounded-lg" />
+                <div className="mt-2 p-3 sm:p-4 bg-default-100 flex justify-center">
+                  <img src={image} alt="Prévia" className="max-h-32 sm:max-h-40 object-cover" />
                 </div>
               )}
             </div>

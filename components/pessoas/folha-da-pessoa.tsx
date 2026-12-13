@@ -98,7 +98,7 @@ export function FolhaDaPessoa({
                   role="radio"
                   aria-checked={atual}
                   onClick={() => tornar(papel)}
-                  className={`flex items-start gap-3 rounded-2xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 ${
+                  className={`flex items-start gap-3 border p-3 text-left transition-colors focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta disabled:opacity-60 ${
                     atual ? "border-primary bg-primary/5" : "border-divider hover:bg-default-100"
                   }`}
                 >

@@ -22,7 +22,7 @@ import {
 } from "@/lib/convite";
 
 const linkClass =
-  "rounded-sm font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary";
+  "font-semibold text-foreground underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-tinta";
 
 /** `/convite/<token>`: sign in or sign up, then join the Grupo as membro. */
 export function ConviteView({
@@ -103,7 +103,7 @@ export function ConviteView({
 
         <div className="space-y-4">
           {erro && <Alert tone="danger">{erro}</Alert>}
-          <Button color="primary" size="lg" radius="full" className="w-full" isLoading={entrando} onClick={entrar}>
+          <Button color="primary" size="lg" className="w-full" isLoading={entrando} onClick={entrar}>
             {entrando ? "Entrando…" : `Entrar no ${nome}`}
           </Button>
           <p className="text-center text-sm text-default-500">
